@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Math study schedule builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141418);--card:light-dark(#fff,#1e1e24);--ink:light-dark(#1b1b1f,#f1efe8);--mute:light-dark(#5d5b55,#b3b0a6);--line:light-dark(#e3dfd3,#34343c);--sun:light-dark(#ffd23f,#e9b91c);--sunink:#1b1b1f;--red:light-dark(#d9461f,#ff7a52);--blue:light-dark(#2f5bd3,#8eaaff);--tint:light-dark(#fff6d6,#2a2618)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+input,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);padding:0 18px;font-weight:700;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--sunink);padding:34px 0 30px}
+header h1{font-size:clamp(32px,5.5vw,52px);font-weight:800;max-width:16ch}
+header p{margin:12px 0 0;max-width:62ch;font-size:17px}
+</style>
+<header><div class="wrap">
+<h1>Build your SAT Math study schedule</h1>
+<p>Paste your skills tracker, tell it your dates and how much time you have each day, and get a week-by-week plan you can copy into your own sheet.</p>
+</div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:60px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.step h2{font-size:20px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.step p,.step li{color:var(--mute);font-size:15px;margin:6px 0}
+.step ol{padding-left:20px;margin:6px 0 10px}
+textarea{min-height:150px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days label{text-align:center;margin:0 0 4px;font-size:13px}
+.days input{padding:10px 4px;text-align:center}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.found{margin-top:10px;font-size:14px}
+.found b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--tint);border-radius:99px;padding:3px 10px;font-size:13px}
+.note{background:var(--tint);border-left:4px solid var(--sun);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.err{color:var(--red);font-weight:600;font-size:15px;margin-top:8px}
+.link{background:none;border:0;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font-weight:600;font-size:14px}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+.scroll{max-height:260px;overflow:auto}
+</style>
+<main class="wrap">
+<section aria-label="Your information">
+<div class="step">
+<h2><span class="num">1</span>Paste your skills tracker</h2>
+<p>Your Khan Academy mastery data isn't visible from your view, so I make your tracker for you.</p>
+<ol>
+<li><b>Ask me for your SAT Math Skills Tracker.</b> I'll send you a Google Sheet with your mastery level for every skill.</li>
+<li>Open the sheet and click any cell. Press Ctrl+A (Cmd+A on a Mac) to select everything.</li>
+<li>Copy (Ctrl+C or Cmd+C), click in the box below, and paste (Ctrl+V or Cmd+V).</li>
+<li>Check the message under the box. It should list your skills by domain. If it says no skills were found, let me know and I'll help.</li>
+</ol>
+<p class="note"><b>* Made a lot of progress?</b> Just ask me for an updated tracker, then paste it in and make a new schedule.</p>
+<textarea id="tracker" spellcheck="false" placeholder="Paste your whole tracker here, starting with the header row (Skill, Mastery, Level, Domain, Unit…)"></textarea>
+<div class="found" id="found"></div>
+</div>
+
+<div class="step">
+<h2><span class="num">2</span>Your dates</h2>
+<div class="two">
+<div><label for="start">Start studying</label><input type="date" id="start"></div>
+<div><label for="test">Test date</label><input type="date" id="test"></div>
+</div>
+<label for="name">Your name (optional)</label>
+<input id="name" autocomplete="off" placeholder="First name">
+</div>
+
+<div class="step">
+<h2><span class="num">3</span>Your study time</h2>
+<p>Minutes you can study on each day of the week. Put 0 for days off.</p>
+<div class="days" id="days"></div>
+<label for="off">Days you can't study (optional)</label>
+<input id="off" autocomplete="off" placeholder="12/24, 12/25, 1/1, 2/14-2/16">
+<div class="hint">Holidays, games, travel. Separate with commas; use a dash for a range.</div>
+</div>
+
+<button class="go" id="build" type="button" style="width:100%">Make my schedule</button>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<style>
+#out h2{font-size:clamp(26px,3.4vw,36px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:4px solid var(--ink);padding-top:6px}
+.stat b{display:block;font:800 30px/1.1 Archivo,sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.week{margin-top:22px}
+.week h3{font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.week h3 small{font:600 14px "Public Sans",sans-serif;color:var(--mute)}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:4px}}
+.when b{display:block}.when span{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:4px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;font-size:15px;padding:2px 0}
+.acts li em{flex:none;font-style:normal;font-weight:700;width:3.4em;color:var(--mute)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mute)}
+.empty h2{color:var(--ink);margin-bottom:8px}
+.how{margin-top:30px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.how h3{font-size:16px;color:var(--ink);margin-bottom:4px}
+.how ul{padding-left:18px;margin:4px 0}
+</style>
+<section id="out" aria-live="polite">
+<div class="empty"><h2>Your schedule shows up here</h2><p>Fill in steps 1–3, then press <b>Make my schedule</b>.</p></div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DEF=[60,30,30,0,30,30,0];
+$('days').innerHTML=DN.map((d,i)=>`<div><label for="d${i}">${d}</label><input id="d${i}" type="number" min="0" max="300" step="5" inputmode="numeric" value="${DEF[i]}"></div>`).join('');
+
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fmtS=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+/* defaults: next Sunday to mid-March */
+{const t=new Date();const s=addD(new Date(t.getFullYear(),t.getMonth(),t.getDate()),(7-t.getDay())%7);
+$('start').value=iso(s);$('test').value=iso(new Date(2027,2,14)>s?new Date(2027,2,14):addD(s,84));}
+
+/* ---------- tracker parsing ---------- */
+const DOMS=['Algebra','Advanced Math','Problem-Solving & Data Analysis','Geometry & Trigonometry'];
+const LV=['Foundations','Medium','Advanced','Challenge'];const MIX='Mixed challenge';
+const COL={'Mixed challenge':'#b0306a',Algebra:'#2f5bd3','Advanced Math':'#7a3fc7','Problem-Solving & Data Analysis':'#1d8a6b','Geometry & Trigonometry':'#c77a12',Other:'#777'};
+function dom(s){s=(s||'').toLowerCase().trim();if(!s)return null;
+ if(/mixed|challenge/.test(s))return MIX;
+ if(/problem|data|psda|statist|probab/.test(s))return DOMS[2];
+ if(/geo|trig/.test(s))return DOMS[3];
+ if(/adv/.test(s))return DOMS[1];
+ if(/alg/.test(s))return DOMS[0];return null}
+function lvl(s){s=(s||'').toLowerCase().trim();
+ if(/found|easy|basic|^1$|^low/.test(s))return 0;
+ if(/med|^2$|^mid/.test(s))return 1;
+ if(/challenge|stretch|^4$/.test(s))return 3;
+ if(/adv|hard|^3$|^high/.test(s))return 2;return null}
+function score(s){s=(s||'').trim().toLowerCase();if(!s)return null;let m;
+ if(m=/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(s))return +m[2]?Math.min(1,m[1]/m[2]):null;
+ if(m=/(\d+(?:\.\d+)?)\s*%/.exec(s))return Math.min(1,m[1]/100);
+ if(/^\d+(\.\d+)?$/.test(s)){const n=+s;return Math.min(1,n<=1?n:n<=4?n/4:n<=10?n/10:n/100)}
+ if(/not started/.test(s))return .1;if(/^attempt/.test(s))return .4;if(/^familiar/.test(s))return .6;if(/^proficient/.test(s))return .8;if(/^mastered/.test(s))return .95;
+ if(/not|struggl|weak|need|help|^no\b|red/.test(s))return .3;
+ if(/master|strong|solid|confiden|got it|^yes|complete|green/.test(s))return .9;
+ if(/profic|good|mostly/.test(s))return .75;
+ if(/develop|ok|some|partial|review|progress|yellow/.test(s))return .55;
+ return null}
+function parse(txt){
+ const rows=txt.split(/\r?\n/).map(l=>(l.includes('\t')?l.split('\t'):l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)).map(c=>c.replace(/^"|"$/g,'').trim())).filter(r=>r.some(c=>c));
+ let hi=rows.findIndex(r=>r.some(c=>/^(domain|skill|topic)/i.test(c)));
+ let map={d:-1,s:-1,l:-1,u:-1,sc:[],lc:[]};
+ if(hi>=0){rows[hi].forEach((h,i)=>{const x=h.toLowerCase();
+  if(/domain|content|area|category|section/.test(x))map.d=i;
+  else if(/skill|topic|standard|concept/.test(x))map.s=i;
+  else if(/level|difficult|tier/.test(x))map.l=i;
+  else if(/^unit/.test(x))map.u=i;
+  else if(lvl(x)!==null&&!/^\d/.test(x))map.lc.push([i,lvl(x)]);
+  else if(/score|%|percent|accura|master|status|correct|rating|confiden|result|attempt|check/.test(x))map.sc.push(i)});}
+ else{const w=Math.max(...rows.map(r=>r.length));
+  if(w<=2)map={d:-1,s:0,l:-1,u:-1,sc:[1],lc:[]};else if(w==3)map={d:0,s:1,l:-1,u:-1,sc:[2],lc:[]};else map={d:0,s:1,l:2,u:-1,sc:[3],lc:[]}}
+ if(map.s<0)map.s=map.d===0?1:0;
+ const items=[];let cur=null;
+ rows.slice(hi+1).forEach(r=>{
+  const filled=r.filter(c=>c);
+  if(filled.length==1&&dom(filled[0])){cur=dom(filled[0]);return}
+  const raw=map.d>=0?(r[map.d]||'').trim():'';const d=raw?(dom(raw)||raw):cur;if(raw)cur=d;
+  const u=map.u>=0&&r[map.u]?r[map.u].trim():'';
+  const sk=r[map.s];if(!sk||dom(sk)===sk&&filled.length==1)return;
+  if(map.lc.length){map.lc.forEach(([i,l])=>items.push({dom:d||'Other',skill:sk,lv:l,m:score(r[i]),u}));return}
+  let m=null;for(const i of map.sc){const v=score(r[i]);if(v!==null)m=v}
+  items.push({dom:d||'Other',skill:sk,lv:map.l>=0?lvl(r[map.l]):null,m,u})});
+ return items}
+
+function showFound(){
+ const items=parse($('tracker').value);const f=$('found');
+ if(!$('tracker').value.trim()){f.innerHTML='';return items}
+ if(!items.length){f.innerHTML='<span class="err">No skills found yet. Make sure you copied the header row and the skill rows.</span>';return items}
+ const by={};items.forEach(i=>by[i.dom]=(by[i.dom]||0)+1);
+ const scored=items.filter(i=>i.m!==null).length;
+ f.innerHTML=`<b>Found ${items.length} skill rows</b>${scored<items.length?` (${items.length-scored} without a score, treated as "not sure yet")`:''}
+ ${items.filter(i=>i.m!==null&&i.m>=.9).length?`<div class="hint">${items.filter(i=>i.m!==null&&i.m>=.9).length} mastered skills will show up only as quick checks.</div>`:''}<div class="chips">${Object.entries(by).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join('')}</div>
+ <details><summary>Check what was read</summary><div class="scroll"><table><thead><tr><th>Domain</th><th>Skill</th><th>Level</th><th>Score</th></tr></thead><tbody>${items.map(i=>`<tr><td>${esc(i.dom)}</td><td>${esc(i.skill)}</td><td>${i.lv===null?'—':LV[i.lv]}</td><td>${i.m===null?'—':Math.round(i.m*100)+'%'}</td></tr>`).join('')}</tbody></table></div></details>`;
+ return items}
+
+/* ---------- blackout dates ---------- */
+function offDays(txt,start,end){
+ const out=new Set();
+ const one=s=>{s=s.trim();let m;
+  if(m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))return new Date(+m[1],m[2]-1,+m[3]);
+  if(m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(s)){
+   if(m[3])return new Date(m[3].length==2?2000+ +m[3]:+m[3],m[1]-1,+m[2]);
+   for(let y=start.getFullYear();y<=end.getFullYear()+1;y++){const d=new Date(y,m[1]-1,+m[2]);if(d>=start&&d<=end)return d}
+   return new Date(start.getFullYear(),m[1]-1,+m[2])}
+  return null};
+ const bad=[];
+ (txt||'').split(/[,;\n]+/).map(t=>t.trim()).filter(Boolean).forEach(t=>{
+  const p=t.split(/\s*(?:-(?!\d{1,2}-)|–|to)\s*/i);
+  const a=one(p[0]),b=p[1]?one(p[1]):a;
+  if(!a||!b){bad.push(t);return}
+  for(let d=a;d<=b;d=addD(d,1))out.add(iso(d))});
+ return{set:out,bad}}
+
+/* ---------- scheduler ---------- */
+const r5=n=>Math.max(10,Math.round(n/5)*5);
+function weight(m){return m===null?1.2:m>=.75?.5:m>=.55?1:m>=.35?1.4:1.7}
+let plan=null;
+
+function build(){
+ const err=$('err');err.textContent='';
+ const items=showFound();
+ const start=parseD($('start').value),test=parseD($('test').value);
+ if(!items.length){err.textContent='Paste your skills tracker in step 1 first.';return}
+ if(!start||!test){err.textContent='Add both a start date and a test date.';return}
+ if(test<=start){err.textContent='Your test date needs to be after your start date.';return}
+ const mins=DN.map((_,i)=>Math.max(0,Math.min(300,+$('d'+i).value||0)));
+ if(!mins.some(Boolean)){err.textContent='Give at least one day of the week some study minutes.';return}
+ const off=offDays($('off').value,start,test);
+ if(off.bad.length)err.textContent=`Couldn't read these days off: ${off.bad.join(', ')}. Try a format like 12/24 or 2/14-2/16.`;
+
+ const S=[];
+ for(let d=start;d<test;d=addD(d,1)){const m=mins[d.getDay()];if(m>0&&!off.set.has(iso(d)))S.push({d,m,type:'practice',acts:[]})}
+ if(S.length<2){err.textContent='That gives fewer than 2 study days. Add more minutes or move your start date earlier.';return}
+
+ const n=S.length,weeks=Math.max(1,Math.round((test-start)/864e5/7));
+ S[n-1].type='final';
+ /* practice tests */
+ const T=n<8?0:Math.max(1,Math.min(5,Math.round(weeks/3.5)));
+ for(let i=0;i<T;i++){
+  const f=T==1?.85:.3+.6*i/(T-1),idx=Math.round((n-1)*f);let best=-1;
+  for(let j=Math.max(0,idx-2);j<=Math.min(n-2,idx+2);j++)if(S[j].type=='practice'&&(best<0||S[j].m>S[best].m))best=j;
+  if(best<0)continue;S[best].type='test';
+  if(S[best].m<70){const k=best+1;if(k<n-1&&S[k].type=='practice')S[k].type='test2';else S[best].short=true}}
+ /* weekly reviews */
+ const wk=d=>iso(addD(d,-d.getDay()));const W={};S.forEach(s=>(W[wk(s.d)]=W[wk(s.d)]||[]).push(s));
+ Object.values(W).forEach(a=>{if(a.length>=3){const p=a.filter(s=>s.type=='practice');if(p.length>=3)p[p.length-1].type='review'}});
+
+ const scored=items.filter(i=>i.m!==null),avg=scored.length?scored.reduce((a,i)=>a+i.m,0)/scored.length:.5,strong=avg>=.75;
+ const rank=d=>d==MIX?1.5:(i=>i<0?9:i)(DOMS.indexOf(d));
+ const mastered=items.filter(i=>i.m!==null&&i.m>=.9),work=items.filter(i=>!(i.m!==null&&i.m>=.9));
+ let main=work.filter(i=>rank(i.dom)<2),oth=work.filter(i=>rank(i.dom)>=2);
+ if(!main.length){main=oth;oth=[]}
+ const grp=(a,all)=>{const o=[];a.forEach(it=>{const p=o.at(-1);
+  if(all&&p&&p.dom==it.dom&&p.lv==it.lv&&p.skills.length<2){p.skills.push(it.skill);p.skill=p.skills.join('; ');p.m=p.m===null||it.m===null?null:(p.m+it.m)/2}
+  else if(it.m!==null&&it.m>=.75&&p&&p.sharp&&p.dom==it.dom&&p.lv==it.lv&&p.skills.length<3){p.skills.push(it.skill);p.skill=p.skills.join('; ')}
+  else o.push({...it,sharp:it.m!==null&&it.m>=.75,skills:[it.skill]})});return o};
+ main=grp(main.map((it,k)=>({...it,k})).sort((a,b)=>rank(a.dom)-rank(b.dom)||(a.lv??0)-(b.lv??0)||a.k-b.k));
+ oth=grp(oth.map((it,k)=>({...it,k})).sort((a,b)=>(a.lv??0)-(b.lv??0)||rank(a.dom)-rank(b.dom)||a.k-b.k),true);
+ main.forEach(it=>{if(it.dom==MIX)it.w=.5});
+
+ /* warm-ups & capacity */
+ const P=S.filter(s=>s.type=='practice');
+ S.forEach((s,i)=>{if(s.type!='practice')return;
+  const prev=S[i-1];s.afterTest=!!prev&&(prev.type=='test'||prev.type=='test2');
+  s.warm=s.afterTest?Math.min(20,Math.max(0,s.m-10)):s.m>=40?(strong?15:10):(strong&&s.m>=25?5:0);
+  s.cap=s.m-s.warm});
+ P.forEach((s,k)=>{s.src=oth.length&&k/P.length>=.35&&k%3==0?'o':'m'});
+ const Cm=P.filter(s=>s.src=='m').reduce((a,s)=>a+s.cap,0),Co=P.filter(s=>s.src=='o').reduce((a,s)=>a+s.cap,0);
+ const wt=i=>weight(i.m)*(i.w||1);const alloc=(g,C)=>{const Wt=g.reduce((a,i)=>a+wt(i),0);const o=g.map(it=>({it,x:C*wt(it)/Wt,started:false}));for(let k=0;k<6;k++){o.forEach(h=>h.left=Math.max(10,Math.floor(h.x/5)*5));const sm=o.reduce((a,h)=>a+h.left,0);if(sm<=C)break;o.forEach(h=>h.x*=C/sm*.97)}return o};
+ const M=alloc(main,Cm),O=oth.length?alloc(oth,Co):[];
+
+ const done=[];let weekSk=[];
+ const name=it=>`${it.dom==MIX?'Challenge':it.dom+(it.lv!==null?' · '+LV[it.lv]:'')}: ${it.skill}${it.u?` (Unit ${it.u})`:''}`;
+ const qpool=[...mastered];let qi=0;
+ S.forEach((s,i)=>{
+  if(s.type=='practice'){
+   if(s.warm>0){
+    if(s.afterTest)s.acts.push({t:'Review your practice test: rework every missed question and log why you missed it',min:s.warm,k:'rev'});
+    else if(qpool.length&&(qi%2==0||!done.length)){const it=qpool[(qi>>1)%qpool.length];qi++;s.acts.push({t:`Quick check (3–5 questions): ${name(it)}`,min:s.warm,k:'rev'})}
+    else if(done.length){qi++;const it=done[Math.max(0,done.length-1-Math.min(done.length-1,strong?5:3))];s.acts.push({t:`Quick check (3–5 questions): ${name(it)}`,min:s.warm,k:'rev'})}
+    else s.acts.push({t:'Set up: open your tracker and start a mistake log',min:s.warm,k:'rev'})}
+   let rem=s.cap;const pri=s.src=='o'?O:M,sec=s.src=='o'?M:O;
+   while(rem>0){const st=pri.length?pri:sec.length?sec:null;
+    if(!st){s.acts.push({t:'Mixed practice: redo questions you missed earlier',min:rem,k:'rev'});break}
+    const h=st[0];let take=Math.min(rem,h.left);
+    if(h.left-take>0&&h.left-take<10){h.left=take}
+    if(rem-take>0&&rem-take<10&&h.left==take)take=rem;
+    s.acts.push({t:`${h.it.sharp?'Sharpen':'Practice'}${h.started?' (continued)':''}: ${name(h.it)}`,min:take,k:'sk',dom:h.it.dom});
+    h.started=true;h.left-=take;rem-=take;
+    h.it.skills.forEach(x=>{if(!weekSk.includes(x))weekSk.push(x)});
+    if(h.left<=0){st.shift();done.push(h.it)}}
+  }else if(s.type=='review'){
+   const sk=weekSk.slice(0,4).join('; ')||'this week\'s skills';
+   if(s.m<25)s.acts.push({t:`Weekly review: redo missed questions on ${sk}`,min:s.m,k:'rev'});
+   else{const u=5,a=Math.round((s.m-u)*.5/5)*5;s.acts.push({t:'Redo every question you missed this week (mistake log)',min:a,k:'rev'},{t:`Mixed quick check on: ${sk}`,min:s.m-u-a,k:'rev'},{t:'Check your progress: if you\'ve mastered a lot this week, ask me for an updated tracker*',min:u,k:'rev'})}
+   weekSk=[];
+  }else if(s.type=='test'){
+   if(s.m>=70){s.acts.push({t:'Timed practice test, Math section (Bluebook): Module 1 + Module 2, 35 min each',min:70,k:'test'});if(s.m-70>=10)s.acts.push({t:'Start reviewing: check answers and mark what you missed',min:s.m-70,k:'rev'})}
+   else{s.acts.push({t:s.short?'Timed practice: Math Module 1 only (finish Module 2 when you have 35 min)':'Timed practice test, Math Module 1 (35 min)',min:Math.min(35,s.m),k:'test'});if(s.m-35>=10)s.acts.push({t:'Check Module 1 answers and mark what you missed',min:s.m-35,k:'rev'})}
+  }else if(s.type=='test2'){
+   s.acts.push({t:s.m>=35?'Timed practice test, Math Module 2 (35 min)':'Timed practice test, Math Module 2 (35 min; find 5 extra minutes today if you can)',min:Math.min(35,s.m),k:'test'});if(s.m-35>=10)s.acts.push({t:'Check answers and mark what you missed',min:s.m-35,k:'rev'});
+  }else{
+   s.acts.push({t:'Light review only: skim your mistake log and formula notes. No new material, get good sleep.',min:Math.min(s.m,30),k:'rev'})}
+ });
+ const left=[...M,...O].filter(h=>!h.started).map(h=>h.it);
+ plan={left,S,start,test,items,T:S.filter(s=>s.type=='test'||s.type=='test2').length&&S.filter(s=>s.type=='test').length,who:$('name').value.trim()};
+ render()}
+
+const TAG={practice:['Practice','var(--blue)'],review:['Weekly review','#1d8a6b'],test:['Practice test','var(--red)'],test2:['Practice test','var(--red)'],final:['Day before test','#555']};
+function render(){
+ const{S,start,test,items,T,who,left}=plan;
+ const tot=S.reduce((a,s)=>a+s.acts.reduce((b,x)=>b+x.min,0),0);
+ const dm={};S.forEach(s=>s.acts.forEach(a=>{const k=a.k=='sk'?a.dom:a.k=='test'?'Practice tests':'Review & quick checks';dm[k]=(dm[k]||0)+a.min}));
+ const cc=k=>COL[k]||(k=='Practice tests'?'#d9461f':'#9a9a9a');
+ const W=[];S.forEach(s=>{const k=iso(addD(s.d,-s.d.getDay()));let w=W.at(-1);if(!w||w.k!=k)W.push(w={k,s:addD(s.d,-s.d.getDay()),days:[]});w.days.push(s)});
+ $('out').innerHTML=`<h2>${who?esc(who)+"'s":'Your'} SAT Math plan</h2>
+ <p style="color:var(--mute);margin:8px 0 0">${fmt(start)} to test day, ${fmt(test)}</p>
+ <div class="stats">
+ <div class="stat"><b>${S.length}</b><span>study sessions</span></div>
+ <div class="stat"><b>${(tot/60).toFixed(tot<600?1:0)}</b><span>hours total</span></div>
+ <div class="stat"><b>${items.length}</b><span>skills in the plan</span></div>
+ <div class="stat"><b>${T}</b><span>timed practice tests</span></div></div>
+ <div class="bar">${Object.entries(dm).map(([k,v])=>`<span style="width:${v/tot*100}%;background:${cc(k)}" title="${esc(k)}"></span>`).join('')}</div>
+ <div class="legend">${Object.entries(dm).map(([k,v])=>`<span><i style="background:${cc(k)}"></i>${esc(k)} ${Math.round(v/tot*100)}%</span>`).join('')}</div>
+ ${left.length?`<p class="err" style="font-weight:600">Not enough time for every skill. Left out: ${esc(Object.entries(left.reduce((a,x)=>{const k=x.dom==MIX?'Challenge':x.dom+(x.lv!==null?' · '+LV[x.lv]:'');a[k]=(a[k]||0)+x.skills.length;return a},{})).map(([k,v])=>`${k} (${v})`).join(', '))}. To fit more, add minutes to some days or start earlier.</p>`:''}
+ <p class="note"><b>* Made a lot of progress?</b> Just ask me for an updated tracker, then paste it in and make a new schedule.</p>
+ <div class="tools"><button id="cpS" type="button">Copy for Google Sheets</button><button id="cpT" type="button">Copy as text</button><span id="cpMsg" role="status" style="align-self:center;font-size:14px;color:var(--mute)"></span></div>
+ ${W.map((w,i)=>`<div class="week"><h3>Week ${i+1} <small>${fmtS(w.s)} – ${fmtS(addD(w.s,6))} · ${w.days.reduce((a,s)=>a+s.m,0)} min</small></h3>
+ ${w.days.map(s=>`<div class="day"><div class="when"><b>${fmt(s.d)}</b><span>${s.m} min</span></div><div><span class="tag" style="background:${TAG[s.type][1]}">${TAG[s.type][0]}</span><ul class="acts">${s.acts.map(a=>`<li><em>${a.min}m</em><span>${esc(a.t)}</span></li>`).join('')}</ul></div></div>`).join('')}</div>`).join('')}
+ <div class="how"><h3>How this plan was made</h3><ul>
+ <li>Algebra and Advanced Math come first, in this order: Foundations Algebra, Medium Algebra, Advanced Algebra, then the same three levels of Advanced Math.</li>
+ <li>Skills with lower mastery get more time. Proficient skills are grouped into short "sharpen" blocks, and mastered skills appear only as quick checks. Challenge skills come last.</li>
+ <li>Problem-Solving & Data Analysis and Geometry & Trigonometry are mixed in about a third of the way through.</li>
+ <li>Longer sessions start with a quick check on an earlier skill (spaced review). Weeks with 3+ sessions end with a review. The last day before the test is light review only.</li></ul></div>`;
+ $('cpS').onclick=()=>copy(tsv(W),'Copied. Click cell A1 in a blank Google Sheet and paste.');
+ $('cpT').onclick=()=>copy(txt(W),'Copied as plain text.');
+ if(innerWidth<900)$('out').scrollIntoView({behavior:'smooth'})}
+function tsv(W){const r=[['Week','Date','Day','Minutes','Type','Plan','Done?']];
+ W.forEach((w,i)=>w.days.forEach(s=>r.push([i+1,iso(s.d),DN[s.d.getDay()],s.m,TAG[s.type][0],s.acts.map(a=>`${a.min}m ${a.t}`).join(' | '),''])));
+ return r.map(x=>x.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
+function txt(W){return W.map((w,i)=>`WEEK ${i+1} (${fmtS(w.s)} – ${fmtS(addD(w.s,6))})\n`+w.days.map(s=>`${fmt(s.d)} · ${s.m} min · ${TAG[s.type][0]}\n`+s.acts.map(a=>`   - ${a.min}m  ${a.t}`).join('\n')).join('\n')).join('\n\n')}
+async function copy(t,msg){const el=$('cpMsg');
+ try{await navigator.clipboard.writeText(t);el.textContent=msg}
+ catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();el.textContent=ok?msg:'Copy was blocked here. Use "Copy as text" or select the schedule and copy it.'}}
+
+$('tracker').addEventListener('input',showFound);
+$('build').onclick=build;
+}
+</script>
+</body>
+</html>
