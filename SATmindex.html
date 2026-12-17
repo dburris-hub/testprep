@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAT Math study planner</title>
-<meta name="claude:search" content="A free planner that turns Khan Academy's SAT Math course into a day-by-day study schedule. Enter a test date, study days, minutes per session, a current and a target math score, and it builds weekly sessions of readings, videos, problem sets, quizzes, unit tests and Bluebook practice tests. Blue and white page with a coloured ladder of course levels by domain and a checklist schedule you can copy into a spreadsheet.">
+<title>SATmindex: SAT Math study planner</title>
+<meta name="claude:search" content="SATmindex is a free planner that turns Khan Academy's SAT Math course into a day-by-day study schedule. Enter a test date, study days, minutes per session, a current and a target math score, and it builds weekly sessions of readings, videos, problem sets, quizzes, unit tests and Bluebook practice tests. Blue and white page with a coloured ladder of course levels by domain and a checklist schedule you can copy into a spreadsheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -27,10 +27,15 @@ header{background:var(--band);color:#fff}
 header .wrap{padding-block:34px 30px;display:grid;gap:12px}
 header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:18ch}
 header p{margin:0;max-width:66ch;font-size:17px;color:#e3e9ff}
+header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+header .switch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:9px;background:#fff;color:var(--band);font-weight:700;text-decoration:none;white-space:nowrap}
+header .switch:hover{background:#f2f2f6}
+header .brand{font:800 18px/1 Archivo,sans-serif;color:#c9d5ff}
 header a{color:#fff}
 </style>
 <header>
   <div class="wrap">
+    <div class="top"><div class="brand">SATmindex</div><a class="switch" id="switch" href="SATrindex.html" data-artifact="https://claude.ai/artifact/BrbCDPoZpgsHKjPmQkhi3q">Switch to Reading and Writing <span aria-hidden="true">→</span></a></div>
     <h1>Your SAT Math plan, built from Khan Academy</h1>
     <p>Tell the planner when you test, when you can study and what score you're after. It sets out Khan Academy's free SAT Math course, unit by unit, as a day-by-day schedule. All you need is a free Khan Academy account. Let's start planning your schedule!</p>
   </div>
@@ -624,6 +629,7 @@ if (typeof module !== "undefined") module.exports = Planner;
 <script>
 {
   const $ = id => document.getElementById(id);
+  if (self.claude) { const sw = $("switch"); sw.href = sw.dataset.artifact; sw.target = "_blank"; sw.rel = "noopener"; }
   const DN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const DEF_DAYS = [0, 1, 1, 1, 1, 0, 1];
   $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" id="d${i}" ${DEF_DAYS[i] ? "checked" : ""} aria-label="${DN[i]}"><span>${DN[i]}</span></label>`).join("");
@@ -704,7 +710,7 @@ if (typeof module !== "undefined") module.exports = Planner;
   function render() {
     const o = read();
     $("bbday").disabled = !o.bb;
-    $("tnote").innerHTML = `A ${o.tgt} usually means getting <b>${Planner.CORRECT[o.tgt]}</b> of the 44 math questions right. Four of those questions are unscored, and harder questions count for more, so treat this as a rough guide.${o.cur === 1 ? ` Scoring below 450? Khan Academy's free Get Ready for SAT Prep: Math course is a good warm-up before Foundations.` : ""}`;
+    $("tnote").innerHTML = `${o.tgt === 800 ? "An" : "A"} ${o.tgt} usually means getting <b>${Planner.CORRECT[o.tgt]}</b> of the 44 math questions right. Four of those questions are unscored, and harder questions count for more, so treat this as a rough guide.${o.cur === 1 ? ` Scoring below 450? Khan Academy's free Get Ready for SAT Prep: Math course is a good warm-up before Foundations.` : ""}`;
     plan = Planner.build(o);
     try { localStorage.setItem(SET_KEY, JSON.stringify(settings())); } catch (e) {}
     if (plan.error) {
@@ -715,16 +721,16 @@ if (typeof module !== "undefined") module.exports = Planner;
     }
     keyPlan();
     const s = plan.stats;
-    $("headline").textContent = `${s.weeks} weeks to a ${o.tgt} target`;
+    $("headline").textContent = `${s.weeks} weeks to ${o.tgt === 800 ? "an" : "a"} ${o.tgt} target`;
     $("stats").innerHTML = [[s.sessions, "study sessions"], [s.hours, "hours of study"], [s.sets, "problem sets and checks"], [s.bb, "Bluebook practice tests"]].map(([b, l]) => `<div class="stat"><b>${b}</b><span>${l}</span></div>`).join("");
     const fit = $("fit");
     if (plan.cut.length || plan.left.length) {
       fit.className = "fit bad";
-      fit.innerHTML = `<b>There isn't enough time for everything a ${o.tgt} target needs.</b> The plan keeps the most important material and leaves out:<ul>${plan.cut.map(c => `<li>${esc(c)}</li>`).join("")}${plan.left.length ? `<li>${plan.left.length} more activities at the end of the course</li>` : ""}</ul>To fit more in, add study days, make your sessions longer, start sooner or pick a later test date.`;
+      fit.innerHTML = `<b>There isn't enough time for everything ${o.tgt === 800 ? "an" : "a"} ${o.tgt} target needs.</b> The plan keeps the most important material and leaves out:<ul>${plan.cut.map(c => `<li>${esc(c)}</li>`).join("")}${plan.left.length ? `<li>${plan.left.length} more activities at the end of the course</li>` : ""}</ul>To fit more in, add study days, make your sessions longer, start sooner or pick a later test date.`;
     } else {
       const spaced = plan.ses.filter(x => x.spaced).length;
       fit.className = "fit ok";
-      fit.innerHTML = `<b>Everything a ${o.tgt} target needs fits before test day.</b> ${plan.stretched ? "You have time to spare, so the plan adds bonus units above your target. " : ""}${spaced ? `You'll also have ${spaced} extra session${spaced > 1 ? "s" : ""} near the end for spaced review, where you retake earlier quizzes and unit tests.` : "Try to stick to the plan, because there isn't much spare time."}`;
+      fit.innerHTML = `<b>Everything ${o.tgt === 800 ? "an" : "a"} ${o.tgt} target needs fits before test day.</b> ${plan.stretched ? "You have time to spare, so the plan adds bonus units above your target. " : ""}${plan.stretched && !spaced ? "" : spaced ? `You'll also have ${spaced} extra session${spaced > 1 ? "s" : ""} near the end for spaced review, where you retake earlier quizzes and unit tests.` : "Try to stick to the plan, because there isn't much spare time."}`;
     }
     $("ladder").innerHTML = `<div class="lrow head"><div></div>${LVN.map(l => `<div>${l}</div>`).join("")}</div>` +
       DOMS.map(([k, n, w]) => `<div class="lrow" style="--c:${DC[k]}"><div class="dn">${n}<small>${w}</small></div>${plan.ladder[k].map(m => `<div class="cell ${m}">${ST[m]}</div>`).join("")}</div>`).join("");
@@ -821,7 +827,7 @@ if (typeof module !== "undefined") module.exports = Planner;
   }
   function loadCode(code) {
     const m = /SAT1\.([A-Za-z0-9_-]+)/.exec(code || "");
-    if (!m) return "That doesn't look like a progress code. It should start with SAT1.";
+    if (!m) return /SATR1\./.test(code || "") ? "That's a progress code for the Reading and Writing planner (SATrindex). Paste it there instead." : "That doesn't look like a progress code. It should start with SAT1.";
     let o;
     try { o = JSON.parse(unb64(m[1])); } catch (e) { return "That code is incomplete. Copy the whole code and try again."; }
     applySettings(o);
