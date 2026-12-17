@@ -30,12 +30,13 @@ header p{margin:0;max-width:66ch;font-size:17px;color:#e3e9ff}
 header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
 header .switch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:9px;background:#fff;color:var(--band);font-weight:700;text-decoration:none;white-space:nowrap}
 header .switch:hover{background:#f2f2f6}
+header .links{display:flex;flex-wrap:wrap;gap:8px}
 header .brand{font:800 18px/1 Archivo,sans-serif;color:#c9d5ff}
 header a{color:#fff}
 </style>
 <header>
   <div class="wrap">
-    <div class="top"><div class="brand">SATmindex</div><a class="switch" id="switch" href="SATrindex.html" data-artifact="https://claude.ai/artifact/BrbCDPoZpgsHKjPmQkhi3q">Switch to Reading and Writing <span aria-hidden="true">→</span></a></div>
+    <div class="top"><div class="brand">SATmindex</div><div class="links"><a class="switch" id="switch" href="SATrindex.html" data-artifact="https://claude.ai/artifact/BrbCDPoZpgsHKjPmQkhi3q">Switch to Reading and Writing <span aria-hidden="true">→</span></a><a class="switch" id="switchA" href="ACTindex.html" data-artifact="https://claude.ai/artifact/4bJDh14hFsoJRe6hWRdoee">ACT planner <span aria-hidden="true">→</span></a></div></div>
     <h1>Your SAT Math plan, built from Khan Academy</h1>
     <p>Tell the planner when you test, when you can study and what score you're after. It sets out Khan Academy's free SAT Math course, unit by unit, as a day-by-day schedule. All you need is a free Khan Academy account. Let's start planning your schedule!</p>
   </div>
@@ -629,7 +630,7 @@ if (typeof module !== "undefined") module.exports = Planner;
 <script>
 {
   const $ = id => document.getElementById(id);
-  if (self.claude) { const sw = $("switch"); sw.href = sw.dataset.artifact; sw.target = "_blank"; sw.rel = "noopener"; }
+  if (self.claude) ["switch", "switchA"].forEach(i => { const sw = $(i); sw.href = sw.dataset.artifact; sw.target = "_blank"; sw.rel = "noopener"; });
   const DN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const DEF_DAYS = [0, 1, 1, 1, 1, 0, 1];
   $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" id="d${i}" ${DEF_DAYS[i] ? "checked" : ""} aria-label="${DN[i]}"><span>${DN[i]}</span></label>`).join("");

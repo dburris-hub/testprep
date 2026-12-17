@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACTindex: ACT study planner</title>
+<meta name="claude:search" content="ACTindex is a free planner that builds a day-by-day ACT study schedule from ACT's free official practice tests, QuizMe and sample questions plus Khan Academy's free SAT and math courses. Pick the sections you're taking, a test date, study days, minutes per session, current section scores and a target composite, and it lays out weekly sessions. Green and white page with a coloured ladder of levels by section and a checklist schedule with saved progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131b);--ink:light-dark(#161a23,#e8ebf3);--mute:light-dark(#5a6172,#a3aabb);--line:light-dark(#dde1ea,#2a3040);--card:light-dark(#f4f6fb,#181c27);--pri:light-dark(#0c6b50,#5fd6ae);--band:#0c6b50;--acc:#ff5a36;--en:light-dark(#b0254f,#ff9bbb);--ma:light-dark(#2348c8,#8ea5ff);--rd:light-dark(#7a3fd1,#c4a3ff);--sc:light-dark(#b8640f,#f2b066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{header,.form,.tools,footer,.save{display:none!important}.main{display:block!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header .wrap{padding-block:34px 30px;display:grid;gap:12px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:20ch}
+header p{margin:0;max-width:68ch;font-size:17px;color:#dcf5ec}
+header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+header .links{display:flex;flex-wrap:wrap;gap:8px}
+header .switch{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:9px;background:#fff;color:var(--band);font-weight:700;text-decoration:none;white-space:nowrap}
+header .switch:hover{background:#f2f2f6}
+header .brand{font:800 18px/1 Archivo,sans-serif;color:#b9ecd9}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="brand">ACTindex</div>
+      <div class="links"><a class="switch" id="swM" href="SATmindex.html" data-artifact="https://claude.ai/artifact/72NjUELCbWDxQLhv81B48T">SAT Math planner <span aria-hidden="true">→</span></a><a class="switch" id="swR" href="SATrindex.html" data-artifact="https://claude.ai/artifact/BrbCDPoZpgsHKjPmQkhi3q">SAT Reading and Writing planner <span aria-hidden="true">→</span></a></div></div>
+    <h1>Your ACT plan, built from free official practice</h1>
+    <p>Tell the planner which sections you're taking, when you test, when you can study and what score you're after. It combines ACT's free official practice tests, QuizMe and sample questions with Khan Academy's free courses into a day-by-day schedule. All you need is a free MyACT account and a free Khan Academy account. Let's start planning your schedule!</p>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;padding-block:28px 40px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--card);border-radius:14px;padding:20px;display:grid;gap:16px}
+@media(min-width:901px){.form{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.form h2{font-size:22px}
+.f{display:grid;gap:6px}
+.f label,.f .lab{font-weight:700;font-size:15px}
+.f small{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input[type=date],input[type=number],select{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 11px;font-size:16px;min-height:44px;width:100%}
+.days,.secs{display:flex;flex-wrap:wrap;gap:6px}
+.days label,.secs label{position:relative}
+.days input,.secs input{position:absolute;opacity:0;inset:0}
+.days span,.secs span{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:9px;border:1.5px solid var(--line);font-weight:700;cursor:pointer;background:var(--bg)}
+.days input:checked+span{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.secs input:checked+span{background:var(--c);border-color:var(--c);color:var(--bg)}
+.days input:focus-visible+span,.secs input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--pri)}
+.cur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.cur .f label{font-size:13px;color:var(--mute)}
+details.times summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:6px}
+.tgrid label{font-size:13px;font-weight:400;color:var(--mute)}
+.target-note{background:var(--bg);border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 9px 9px 0;font-size:14px}
+</style>
+<div class="wrap main">
+<form class="form" id="form" autocomplete="off">
+  <h2>Set up your plan</h2>
+  <div class="two">
+    <div class="f"><label for="start">Start date</label><input type="date" id="start"></div>
+    <div class="f"><label for="test">Test date</label><input type="date" id="test"></div>
+  </div>
+  <div class="f">
+    <span class="lab" id="slab">Sections to study</span>
+    <div class="secs" role="group" aria-labelledby="slab">
+      <label style="--c:var(--en)"><input type="checkbox" id="s_en" checked><span>English</span></label>
+      <label style="--c:var(--ma)"><input type="checkbox" id="s_ma" checked><span>Math</span></label>
+      <label style="--c:var(--rd)"><input type="checkbox" id="s_rd" checked><span>Reading</span></label>
+      <label style="--c:var(--sc)"><input type="checkbox" id="s_sc"><span>Science</span></label>
+    </div>
+    <small>Science is optional on the ACT and isn't part of your composite. Add it only if you're signed up for it.</small>
+  </div>
+  <div class="f">
+    <label for="tgt">Your target composite score</label>
+    <select id="tgt">
+      <option>18</option><option>20</option><option>22</option><option selected>24</option><option>26</option><option>28</option><option>30</option><option>32</option><option>34</option><option>36</option>
+    </select>
+    <div class="target-note" id="tnote"></div>
+  </div>
+  <div class="f">
+    <span class="lab">Your section scores right now</span>
+    <div class="cur" id="cur"></div>
+    <small>Use a recent ACT, PreACT or official practice test. Not sure? Leave it as "Don't know". Your first official practice test will tell you, and you can rebuild the plan then.</small>
+  </div>
+  <div class="f">
+    <span class="lab" id="dlab">Days you can study</span>
+    <div class="days" role="group" aria-labelledby="dlab" id="days"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="wd">Minutes, weekdays</label><input type="number" id="wd" min="15" max="240" step="5" value="45"></div>
+    <div class="f"><label for="we">Minutes, weekends</label><input type="number" id="we" min="15" max="300" step="5" value="90"></div>
+  </div>
+  <div class="f">
+    <label class="chk"><input type="checkbox" id="pt" checked> <span>Include ACT's official practice tests</span></label>
+    <div class="two">
+      <div class="f"><label for="taken">Already taken</label>
+        <select id="taken"><option value="0">None</option><option value="1">Test 1</option><option value="2">Tests 1–2</option><option value="3">Tests 1–3</option><option value="4">All four</option></select></div>
+      <div class="f"><label for="ptday">Practice test day</label>
+        <select id="ptday"><option value="6">Saturday</option><option value="0">Sunday</option><option value="5">Friday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option></select></div>
+    </div>
+    <small>ACT offers four free official tests, so the plan spaces them out: one to find your starting point, one or two progress checks and a final dress rehearsal.</small>
+  </div>
+  <details class="times">
+    <summary>Adjust time estimates (minutes)</summary>
+    <div class="tgrid" id="tgrid"></div>
+  </details>
+</form>
+
+<style>
+.out{display:grid;gap:26px}
+.out h2{font-size:clamp(24px,3vw,32px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border-top:3px solid var(--pri);padding-top:8px}
+.stat b{display:block;font:800 30px/1.1 Archivo,sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.fit{padding:12px 14px;border-radius:10px;background:var(--card);font-size:15px}
+.fit.bad{border-left:4px solid var(--acc)}
+.fit.ok{border-left:4px solid var(--pri)}
+.fit ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section class="out" aria-live="polite">
+  <div style="display:grid;gap:12px">
+    <h2 id="headline">Your plan</h2>
+    <div class="stats" id="stats"></div>
+    <div class="fit" id="fit"></div>
+  </div>
+
+<style>
+.ladder{display:grid;gap:8px}
+.lrow{display:grid;grid-template-columns:minmax(0,210px) repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.lrow.head div{font-size:13px;color:var(--mute);font-weight:700;align-self:end}
+.lsec{font:800 17px/1.2 Archivo,sans-serif;color:var(--c);margin-top:8px}
+.dn{font-weight:700;font-size:15px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;border-left:5px solid var(--c);padding-left:9px}
+.dn small{font-weight:400;color:var(--mute);font-size:13px}
+.cell{border-radius:8px;padding:8px;font-size:13px;font-weight:700;min-height:48px;display:flex;align-items:center;line-height:1.2}
+.cell.full{background:var(--c);color:var(--bg)}
+.cell.check{background:transparent;border:2px solid var(--c);color:var(--c)}
+.cell.skip,.cell.none{background:var(--card);color:var(--mute);font-weight:400}
+.cell.stretch{background:var(--c);color:var(--bg);opacity:.55}
+.cell.trim{background:repeating-linear-gradient(135deg,var(--card) 0 6px,transparent 6px 12px);border:2px dashed var(--acc);color:var(--ink)}
+.cell.done{background:var(--c);color:var(--bg)}
+.cell.done::before{content:"✓ "}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.lrow{grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,1fr))}.dn small{display:none}.cell{font-size:12px;padding:6px}}
+</style>
+  <div style="display:grid;gap:10px">
+    <h3 style="font-size:22px">What you'll work through</h3>
+    <div class="ladder" id="ladder"></div>
+    <div class="legend"><span><b>Study</b>: lessons, videos and every problem set</span><span><b>Test out</b>: quizzes and unit test only, to confirm you already know it</span><span><b>✓ Done</b>: you finished every activity in it</span><span><b>Bonus</b>: past your target, added because you have spare time</span><span><b>Cut to fit</b>: no time left for it before test day</span></div>
+  </div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--pri);background:var(--pri);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri)}
+.msg{font-size:14px;color:var(--mute)}
+.save{border:2px solid var(--pri);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.save h3{font-size:20px}
+.save p{margin:4px 0 0;font-size:15px;max-width:70ch}
+.prog{height:12px;border-radius:99px;background:var(--card);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);width:0}
+.catch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--card);border-radius:10px;padding:12px 14px}
+.catch p{margin:0;flex:1 1 260px;font-size:15px}
+.restore{display:flex;flex-wrap:wrap;gap:8px}
+.restore input{flex:1 1 220px;background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 11px;font-size:16px;min-height:44px}
+</style>
+  <div class="save" id="save">
+    <div><h3 id="progTitle">Your progress</h3>
+      <p>Your settings and ticked boxes save automatically in this browser on this device. To pick up on another device, or to keep a backup in case your browser data gets cleared, copy your progress code and keep it somewhere safe, such as an email to yourself or a note on your phone. Paste the code back in to restore everything.</p></div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="catch">
+      <p id="behind"></p>
+      <button type="button" class="btn" id="catchUp">Catch me up</button>
+      <button type="button" class="btn ghost" id="undoCatch" hidden>Undo</button>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="cpCode">Copy my progress code</button>
+      <button type="button" class="btn ghost" id="cpLink" hidden>Copy a bookmark link</button>
+    </div>
+    <form class="restore" id="restore">
+      <input id="codeIn" type="text" placeholder="Paste a progress code" aria-label="Progress code" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn ghost">Restore</button>
+    </form>
+    <span class="msg" id="codeMsg" role="status"></span>
+    <div><button type="button" class="btn ghost" id="clearAll" style="font-size:14px;min-height:40px">Clear all progress</button></div>
+  </div>
+
+<style>
+.week{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:12px}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.wh h3{font-size:22px}
+.wh span{color:var(--mute);font-size:14px}
+.ses{display:grid;grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ses:last-child{border-bottom:0}
+.sd b{display:block;font-size:16px}
+.sd span{font-size:13px;color:var(--mute)}
+.sd .badge{display:inline-block;white-space:nowrap;margin-top:4px;font-size:12px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--acc);color:#fff}
+.sd .badge.late{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start;padding:4px 0}
+.it input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--pri)}
+.it .nm{display:block;font-weight:700;line-height:1.3}
+.it .u{display:block;font-size:13px;color:var(--mute)}
+.it .u a{color:var(--pri)}
+.it .note{display:block;font-size:13px;color:var(--ink);background:var(--card);padding:4px 8px;border-radius:6px;margin-top:3px}
+.it .mn{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:6px;border:1.5px solid var(--c,var(--mute));color:var(--c,var(--mute));vertical-align:1px}
+.it.opt .nm{font-weight:400;color:var(--mute)}
+.it.done .nm{text-decoration:line-through;color:var(--mute)}
+@media(max-width:560px){.ses{grid-template-columns:minmax(0,1fr)}.sd b{display:inline;margin-right:8px}}
+#copyBox{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:9px;padding:10px;background:var(--card);color:var(--ink)}
+</style>
+  <div style="display:grid;gap:14px">
+    <div class="tools">
+      <button type="button" class="btn" id="cpSheet">Copy for Google Sheets</button>
+      <button type="button" class="btn ghost" id="cpText">Copy as text</button>
+      <span class="msg" id="cpMsg"></span>
+    </div>
+    <textarea id="copyBox" hidden readonly aria-label="Schedule text to copy"></textarea>
+    <div id="weeks" style="display:grid;gap:26px"></div>
+  </div>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;background:var(--card);padding:18px;border-radius:14px}
+.how h3{font-size:18px;margin-bottom:6px}
+.how p{margin:0;font-size:15px}
+.how a{color:var(--pri)}
+</style>
+  <div class="how">
+    <div><h3>Why Khan Academy's SAT courses?</h3><p>There's no free Khan Academy course for the ACT. Most ACT skills are also on the SAT, so the plan borrows Khan's free SAT courses for them. Reading uses the Information and Ideas and Craft and Structure units. English uses Expression of Ideas, Standard English Conventions and grammar practice. Math uses all four SAT Math domains. ACT-only math, such as matrices, logarithms and the law of sines, comes from Khan's regular math courses.</p></div>
+    <div><h3>How the order works</h3><p>Each section goes level by level, from Foundations up to Medium, Advanced and Challenge. How high it goes depends on your target. Your sections take turns, so they all move forward together and finish at about the same time. ACT's official practice tests are spread out, and the session after each one is for going over every question you missed.</p></div>
+    <div><h3>How each day is built</h3><p>A topic's lesson, videos and practice set always fall on the same day. Quizzes and unit tests come right after the topics they cover. Once a week you'll do a short ACT QuizMe set to practice with real ACT-style questions. A day can run a few minutes over rather than split a topic.</p></div>
+    <div><h3>Where to find it</h3><p>Official practice tests, Practice a Section and QuizMe are on <a href="https://www.act.org/freetestprep" target="_blank" rel="noopener">ACT's free test prep page</a>. The daily Question of the Day is in <a href="https://my.act.org/" target="_blank" rel="noopener">MyACT</a>. Lessons and practice sets are in <a href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">Khan Academy's free SAT courses</a>, and the unit numbers here match them. You can practice with the online ACT's calculator at <a href="https://www.desmos.com/testing" target="_blank" rel="noopener">desmos.com/testing</a>.</p></div>
+  </div>
+</section>
+</div>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{padding-block:18px}
+</style>
+<footer><div class="wrap">This planner is not affiliated with ACT, Khan Academy or College Board, and it uses only free resources. This planner doesn't need its own sign-in. Your ticks save in this browser and in your progress code.</div></footer>
+
+<script>
+var Planner = (function () {
+  const BH = b => [b + " — Basic example", b + " — Harder example"];
+  const LV = ["foundations", "medium", "advanced"], LC = ["Foundations", "Medium", "Advanced"];
+  const KM = "Khan SAT Math", KR = "Khan SAT Reading and Writing";
+  const URL = {
+    prep: "https://www.act.org/freetestprep",
+    sect: "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep/act-online-test-sample-questions.html",
+    quiz: "https://quizme.act.org/", my: "https://my.act.org/",
+    tips: "https://www.act.org/content/act/en/students-and-parents/high-school-success/testing-advice-for-the-act.html",
+    mtips: "https://www.act.org/content/act/en/students-and-parents/high-school-success/testing-advice-for-the-act/act-math-test-tips.html",
+    calc: "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep/math-calculator-how-to-videos.html",
+    desmos: "https://www.desmos.com/testing",
+    changes: "https://www.act.org/content/act/en/products-and-services/the-act/test-changes.html",
+    khan: "https://www.khanacademy.org", ksat: "https://www.khanacademy.org/digital-sat"
+  };
+
+  // ---------- Khan SAT Math (same course data as SATmindex)
+  const D = {
+    alg: { name: "Algebra", units: [2, 6, 10], q: { 4: 1, 8: 2 }, t: [
+      ["Solving linear equations and inequalities", "Solving linear equations and linear inequalities | Lesson", BH("Solving linear equations and linear inequalities")],
+      ["Linear equation word problems", "Understanding linear relationships | Lesson", BH("Linear equation word problems")],
+      ["Linear relationship word problems", "Understanding linear relationships | Lesson", ["Interpreting linear functions — Basic example", "Linear function word problems — Basic example"]],
+      ["Graphs of linear equations and functions", "", BH("Graphing linear equations")],
+      ["Solving systems of linear equations", "", BH("Solving systems of linear equations")],
+      ["Systems of linear equations word problems", "", BH("Systems of linear equations word problems")],
+      ["Linear inequality word problems", "", ["Linear inequality word problems — Basic example", "Systems of linear inequalities word problems — Harder example"]],
+      ["Graphs of linear systems and inequalities", "", BH("Graphs of linear systems and inequalities")]] },
+    psda: { name: "Problem solving and data analysis", units: [3, 7, 11], q: { 3: 1, 7: 2, 10: 3 }, t: [
+      ["Ratios, rates, and proportions", "Ratios, rates, and proportions | SAT lesson", BH("Ratios, rates, and proportions")],
+      ["Unit conversion", "", BH("Units")],
+      ["Percentages", "", BH("Percents")],
+      ["Center, spread, and shape of distributions", "", BH("Center, spread, and shape of distributions")],
+      ["Data representations", "", BH("Key features of graphs")],
+      ["Scatterplots", "", BH("Scatterplots")],
+      ["Linear and exponential growth", "", BH("Linear and exponential growth")],
+      ["Probability and relative frequency", "", BH("Table data")],
+      ["Data inferences", "", BH("Data inferences")],
+      ["Evaluating statistical claims", "", BH("Data collection and conclusions")]] },
+    am: { name: "Advanced math", units: [4, 8, 12], q: { 4: 1, 9: 2, 13: 3 }, t: [
+      ["Factoring quadratic and polynomial expressions", "", BH("Structure in expressions")],
+      ["Radicals and rational exponents", "", BH("Radicals and rational exponents")],
+      ["Operations with polynomials", "", BH("Operations with polynomials")],
+      ["Operations with rational expressions", "", BH("Operations with rational expressions")],
+      ["Nonlinear functions", "", BH("Function notation")],
+      ["Isolating quantities", "", BH("Isolating quantities")],
+      ["Solving quadratic equations", "", BH("Solving quadratic equations")],
+      ["Linear and quadratic systems", "", BH("Linear and quadratic systems")],
+      ["Radical, rational, and absolute value equations", "", BH("Radical and rational equations")],
+      ["Quadratic and exponential word problems", "", BH("Interpreting nonlinear expressions").concat(["Quadratic and exponential word problems — Basic example"])],
+      ["Quadratic graphs", "", ["Nonlinear equation graphs — Basic example", "Manipulating quadratic and exponential expressions — Basic example"]],
+      ["Exponential graphs", "", ["Exponential graphs — Basic example", "Nonlinear equation graphs — Harder example"]],
+      ["Polynomial and other nonlinear graphs", "", BH("Polynomial factors and graphs")]] },
+    geo: { name: "Geometry and trigonometry", units: [5, 9, 13], q: { 3: 1, 6: 2 }, t: [
+      ["Area and volume", "", BH("Volume word problems")],
+      ["Congruence, similarity, and angle relationships", "", BH("Congruence and similarity")],
+      ["Right triangle trigonometry", "", BH("Right triangle trigonometry")],
+      ["Circle theorems", "", BH("Circle theorems")],
+      ["Unit circle trigonometry", "", BH("Angles, arc lengths, and trig functions")],
+      ["Circle equations", "", BH("Circle equations")]] }
+  };
+  const MCH = {
+    alg: { q: 1, s: ["Linear equations, functions, and inequalities", "Linear word problems", "Systems of linear equations"] },
+    psda: { q: 2, s: ["Ratios, rates, proportions, and unit conversion", "Percentages and probability", "Data and distributions"] },
+    am: { q: 3, s: ["Solving quadratic equations", "Quadratic word problems", "Quadratic graphs", "Linear and quadratic systems", "Exponential graphs and word problems", "Radical, rational, and absolute value expressions and equations", "Polynomial expressions, equations, and graphs"] },
+    geo: { q: 4, s: ["Area, volume, and angle relationships", "Right triangle and unit circle trigonometry", "Circle equations"] }
+  };
+  const MCHU = KM + " · Unit 14 · Challenge: Highest-difficulty practice";
+  const CHK = "Test-out check: score under about 70%? Go back to the lessons and practice for the topics you missed before moving on.";
+
+  // ---------- ACT-only math from Khan's regular courses
+  const XT = [
+    [["Sequences", "Algebra 1", "Sequences", "Arithmetic and geometric sequences: finding terms and writing the formula."],
+     ["Complex numbers", "Algebra 2", "Complex numbers", "Adding, subtracting and multiplying complex numbers, and powers of i."],
+     ["Logarithms", "Algebra 2", "Logarithms", "What a logarithm means, log properties, and solving exponential equations with logs."],
+     ["Counting, permutations, and combinations", "Statistics and probability", "Counting, permutations, and combinations", "The counting principle, permutations and combinations."],
+     ["Absolute value and piecewise functions", "Algebra 1", "Absolute value & piecewise functions", "Absolute value graphs and piecewise functions."]],
+    [["Law of sines and law of cosines", "Trigonometry", "Non-right triangles & trigonometry", "When to use the law of sines or the law of cosines, and how."],
+     ["Graphs of sine and cosine", "Trigonometry", "Trigonometric functions", "Amplitude, period and midline of sine and cosine graphs."],
+     ["Matrices", "Precalculus", "Matrices", "Matrix dimensions, adding, multiplying, and 2×2 determinants."],
+     ["Vectors", "Precalculus", "Vectors", "Vector components, magnitude and adding vectors."],
+     ["Ellipses", "Precalculus", "Conic sections", "Equations and graphs of ellipses. Circles are already covered."]]
+  ];
+  const XNOTE = "Khan has no ACT course, so ACT-only topics come from its regular math courses. If a lesson name differs, use the course's search box.";
+
+  // ---------- Khan SAT Reading and Writing (same course data as SATrindex)
+  const STD = b => [["read", b + " | Lesson", "read"], ["read", b + " | Top tips", "tips"], ["video", b + " | Worked example", "video"], ["video", b + " | Quick example", "quick"]];
+  const OVR = b => [["read", b + " | Overview", "over"], ["video", b + " | Quick example", "quick"]];
+  const R = {
+    ii: { name: "Information and ideas", units: [2, 5, 8], t: [
+      ["Command of textual evidence", [["read", "Command of evidence: Textual | Lesson", "read"], ["read", "Command of evidence: Textual | Top tips", "tips"], ["video", "Command of evidence: Textual (literary) | Worked example", "video"], ["video", "Command of evidence: Textual (scientific) | Worked example", "video"], ["video", "Command of evidence: Textual | Quick example", "quick"]]],
+      ["Command of quantitative evidence", STD("Command of evidence: Quantitative")],
+      ["Central ideas and details", STD("Central ideas and details")],
+      ["Inferences", STD("Inferences")]] },
+    cs: { name: "Craft and structure", units: [3, 6, 9], t: [
+      ["Words in context", STD("Words in context")],
+      ["Text structure and purpose", [["read", "Text structure and purpose | Lesson", "read"], ["read", "Part-to-whole relationships | Lesson", "read"]].concat(STD("Text structure and purpose").slice(1))],
+      ["Cross-text connections", STD("Cross-text connections")]] },
+    es: { name: "Expression of ideas + standard English conventions", units: [4, 7, 10], t: [
+      ["Transitions", STD("Transitions")],
+      ["Rhetorical synthesis", STD("Rhetorical synthesis")],
+      ["Form, structure, and sense", OVR("Form, structure, and sense")],
+      ["Boundaries", OVR("Boundaries")]] }
+  };
+  const GR = { unit: KR + " · Unit 12 · SAT grammar practice", q: { 3: 1, 5: 2, 8: 3 }, t: ["Subject-verb agreement", "Pronoun-antecedent agreement", "Plurals and possessives", "Verb forms", "Subject-modifier placement", "Linking clauses", "Supplements", "Punctuation"] };
+  const GR_NOTE = "Khan Academy is replacing this unit's exercises with new SAT-aligned ones in January 2027, so names may differ a little from what you see.";
+  const RCH = { ii: ["Command of evidence", "Central ideas and details + inferences"], cs: ["Words in context", "Text structure and purpose + cross-text connections"], es: ["Transitions + rhetorical synthesis", "Boundaries + form, structure, and sense"] };
+  const RCHU = KR + " · Unit 11 · Challenge: Highest-difficulty practice";
+
+  // ---------- sections
+  const SEC = {
+    en: { name: "English", min: 35, tips: "ACT English test tips" },
+    ma: { name: "Math", min: 50, tips: "ACT Math test tips" },
+    rd: { name: "Reading", min: 40, tips: "ACT Reading test tips" },
+    sc: { name: "Science", min: 40, tips: "ACT Science test tips" }
+  };
+  const ORDER = ["en", "ma", "rd", "sc"];
+  const TG = [18, 20, 22, 24, 26, 28, 30, 32, 34, 36];
+  const START = [0, 0, 0, 1, 2, 3];
+  const DEF_T = { read: 8, tips: 4, over: 6, video: 6, quick: 3, p0: 12, p1: 15, p2: 18, guide: 8, gp: 12, quiz: 15, test: 25, chal: 20, chalq: 20, xl: 15, xp: 20, qm: 10, pas: 20, rev: 10, ptrev: 25 };
+
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const weekKey = d => +addDays(d, -d.getDay());
+  const sum = a => a.reduce((s, x) => s + (x.min || 0), 0);
+  const ends = tg => ({ main: tg <= 20 ? 0 : tg <= 24 ? 1 : tg <= 30 ? 2 : 3, side: tg <= 20 ? 0 : tg <= 26 ? 1 : tg <= 32 ? 2 : 3 });
+
+  function modes(start, end) {
+    const m = [];
+    for (let L = 0; L < 4; L++) {
+      let x;
+      if (L > end) x = "none";
+      else if (start > end) x = L === end ? "check" : "skip";
+      else if (L < start - 1) x = "skip";
+      else if (L === start - 1) x = "check";
+      else x = "full";
+      m.push(x);
+    }
+    return m;
+  }
+
+  let BID = 0;
+  function gMath(dom, L, mode, T, seen) {
+    const it = [];
+    if (mode !== "full" && mode !== "check") return it;
+    let curB, u;
+    const push = o => it.push(Object.assign({ dom, unit: u, b: curB }, o));
+    const add = (t, name, min) => { const o = seen.has(name); seen.add(name); push({ t, name, min: o ? 0 : min, opt: o }); };
+    if (L < 3) {
+      const d = D[dom];
+      u = `${KM} · Unit ${d.units[L]} · ${LC[L]}: ${d.name}`;
+      d.t.forEach((tp, i) => {
+        const n = i + 1;
+        if (mode === "full") {
+          curB = ++BID;
+          add("read", tp[1] || tp[0] + " | Lesson", T.read);
+          tp[2].forEach(e => add("video", e, T.video));
+          push({ t: "practice", name: `${tp[0]}: ${LV[L]}`, min: T["p" + L] });
+        }
+        if (d.q[n]) curB = ++BID, push({ t: "quiz", name: `${LC[L]}: ${d.name}: Quiz ${d.q[n]}`, min: T.quiz, note: mode === "check" ? CHK : "" });
+      });
+      curB = ++BID;
+      push({ t: "test", name: `${LC[L]}: ${d.name}: Unit test`, min: T.test, note: mode === "check" ? CHK : "" });
+    } else {
+      u = MCHU;
+      const c = MCH[dom];
+      if (mode === "full") c.s.forEach(s => (curB = ++BID, push({ t: "challenge", name: s + ": Challenge", min: T.chal })));
+      curB = ++BID;
+      push({ t: "quiz", name: `Challenge: Highest-difficulty practice: Quiz ${c.q}`, min: T.chalq, note: mode === "check" ? CHK : "" });
+    }
+    return it;
+  }
+  function gX(dom, L, mode, T) {
+    const it = [];
+    if (mode !== "full" || L < 1 || L > 2) return it;
+    XT[L - 1].forEach((x, i) => {
+      const b = ++BID, u = `Khan Academy · ${x[1]} · ${x[2]}`;
+      it.push({ dom, t: "video", name: `${x[0]}: lessons and videos`, unit: u, url: URL.khan, min: T.xl, b, note: x[3] + (i === 0 && L === 1 ? " " + XNOTE : "") });
+      it.push({ dom, t: "practice", name: `${x[0]}: practice exercises`, unit: u, url: URL.khan, min: T.xp, b });
+    });
+    return it;
+  }
+  function gRW(dom, L, mode, T, seen) {
+    const it = [];
+    if (mode !== "full" && mode !== "check") return it;
+    let curB, u;
+    const push = o => it.push(Object.assign({ dom, unit: u, b: curB }, o));
+    const add = (t, name, min) => { const o = seen.has(name); seen.add(name); push({ t, name, min: o ? 0 : min, opt: o }); };
+    if (dom === "gr") {
+      u = GR.unit;
+      GR.t.forEach((x, i) => {
+        if (mode === "full") {
+          curB = ++BID;
+          add("read", x + " | Grammar guide", T.guide);
+          add("video", x + " | Worked example", T.video);
+          push({ t: "practice", name: x + " | Practice", min: T.gp, note: i === 0 ? GR_NOTE : "" });
+        }
+        if (GR.q[i + 1]) { curB = ++BID; push({ t: "quiz", name: `SAT grammar practice: Quiz ${GR.q[i + 1]}`, min: T.quiz, note: mode === "check" ? CHK : "" }); }
+      });
+      curB = ++BID;
+      push({ t: "test", name: "SAT grammar practice: Unit test", min: T.test, note: mode === "check" ? CHK : "" });
+      return it;
+    }
+    if (L < 3) {
+      const d = R[dom];
+      u = `${KR} · Unit ${d.units[L]} · ${LC[L]}: ${d.name}`;
+      if (mode === "full") d.t.forEach(tp => {
+        curB = ++BID;
+        tp[1].forEach(([t, n, k]) => add(t, n, T[k]));
+        push({ t: "practice", name: `${tp[0]}: ${LC[L]}`, min: T["p" + L] });
+      });
+      curB = ++BID;
+      push({ t: "test", name: `${LC[L]}: ${d.name}: Unit test`, min: T.test, note: mode === "check" ? CHK : "" });
+    } else if (mode === "full") {
+      u = RCHU;
+      RCH[dom].forEach(s => { curB = ++BID; push({ t: "challenge", name: s + ": Challenge", min: T.chal }); });
+    }
+    return it;
+  }
+  // Science: ACT Science is mostly reading graphs, tables and experiments
+  function gSci(dom, L, mode, T, seen) {
+    const it = [];
+    if (mode !== "full" || L > 1) return it;
+    const u = `${KM} · Unit ${D.psda.units[L]} · ${LC[L]}: Problem solving and data analysis`;
+    const sets = L === 0 ? ["Data representations", "Scatterplots", "Linear and exponential growth"] : ["Data representations", "Scatterplots", "Data inferences", "Evaluating statistical claims"];
+    sets.forEach((s, i) => {
+      const name = `${s}: ${LV[L]}`, o = seen.has(name); seen.add(name);
+      it.push({ dom, t: "practice", name, unit: u, min: o ? 0 : T["p" + L], opt: o, b: ++BID, note: i === 0 && L === 0 ? "ACT Science tests reading graphs, tables and experiments more than science facts. These Khan sets build the same data-reading skills." : "" });
+    });
+    it.push({ dom, t: "practice", name: `Practice a Section: Science sample questions${L ? " (second pass)" : ""}`, unit: "ACT free test prep", url: URL.sect, min: T.pas, b: ++BID, note: L ? "Redo them timed: about one minute a question." : "" });
+    return it;
+  }
+
+  function orientFor(sec, T, first) {
+    const o = [];
+    const b = () => ++BID;
+    if (first) o.push({ t: "read", name: "How the enhanced ACT works", unit: "ACT test changes", url: URL.changes, min: 8, b: b(), note: "English 50 questions in 35 minutes, Math 45 in 50 minutes, Reading 36 in 40 minutes, and Science (optional) 40 in 40 minutes. Your composite comes from English, Math and Reading." });
+    o.push({ t: "read", name: SEC[sec].tips, unit: "ACT study guides and tips", url: sec === "ma" ? URL.mtips : URL.tips, min: 10, b: b() });
+    if (sec === "ma") {
+      o.push({ t: "video", name: "ACT calculator videos: the Desmos calculator on the online ACT", unit: "ACT free test prep", url: URL.calc, min: 15, b: b() });
+      o.push({ t: "setup", name: "Try the online ACT's Desmos calculator", unit: "desmos.com/testing", url: URL.desmos, min: 5, b: b(), note: "Use this version when you practice. Some features of the regular Desmos site are turned off on test day, and angles start in degrees." });
+    }
+    o.push({ t: "practice", name: `Practice a Section: ${SEC[sec].name} sample questions`, unit: "ACT free test prep", url: URL.sect, min: T.pas, b: b(), note: sec === "rd" ? "ACT Reading passages are longer than SAT ones. Practice reading the whole passage at a steady pace before you answer." : sec === "en" ? "ACT English asks about whole passages: grammar, but also organization, transitions, word choice and whether to add or cut a sentence." : "" });
+    return o;
+  }
+
+  function build(o) {
+    const T = Object.assign({}, DEF_T, o.T || {});
+    BID = 0;
+    const completed = o.completed instanceof Set ? o.completed : new Set(o.completed || []);
+    const ptDone = Math.max(0, o.ptDone | 0);
+    const out = { weeks: [], ladder: {}, cut: [], left: [], stats: {} };
+    const secs = ORDER.filter(s => o.secs[s]);
+    if (!(o.start instanceof Date) || !(o.test instanceof Date) || isNaN(o.start) || isNaN(o.test)) { out.error = "Pick a start date and a test date."; return out; }
+    if (o.test <= o.start) { out.error = "Your test date needs to be after your start date."; return out; }
+    if (!secs.length) { out.error = "Pick at least one section to study."; return out; }
+    if (!o.days.some(Boolean)) { out.error = "Pick at least one day you can study."; return out; }
+
+    // ---- sessions
+    const ses = [];
+    for (let d = new Date(o.start); d < o.test; d = addDays(d, 1))
+      if (o.days[d.getDay()]) ses.push({ date: new Date(d), cap: (d.getDay() === 0 || d.getDay() === 6) ? o.capWe : o.capWd, items: [], kind: "content" });
+    if (!ses.length) { out.error = "None of your study days fall before the test. Add a day or move the test date."; return out; }
+    const totalDays = Math.round((o.test - o.start) / 864e5);
+    const winDays = totalDays >= 35 ? 7 : totalDays >= 14 ? 4 : 1;
+    const winStart = addDays(o.test, -winDays), eve = +addDays(o.test, -1);
+    ses.forEach(s => { if (+s.date === eve) s.kind = "eve"; else if (s.date >= winStart) s.kind = "final"; });
+    if (!ses.some(s => s.kind === "content")) ses.forEach(s => { if (s.kind === "final") s.kind = "content"; });
+
+    // ---- official ACT practice tests (four free ones)
+    const taken = Math.min(4, (o.taken | 0) + ptDone), leftPT = o.pt ? 4 - taken : 0;
+    const ptMin = secs.reduce((a, s) => a + SEC[s].min, 0) + (secs.length > 1 ? 10 : 0);
+    const secList = secs.map(s => SEC[s].name).join(", ");
+    let nPT = 0;
+    if (leftPT > 0) {
+      const content = ses.filter(s => s.kind === "content");
+      let cand;
+      if (o.days[o.ptDay]) cand = content.filter(s => s.date.getDay() === o.ptDay);
+      else { const m = new Map(); content.forEach(s => m.set(weekKey(s.date), s)); cand = [...m.values()]; }
+      const finals = ses.filter(s => s.kind === "final");
+      const fin = finals.filter(s => s.date.getDay() === o.ptDay).pop() || finals[0];
+      const picks = [];
+      let n = leftPT, first = null;
+      if (taken === 0 && content.length > 2) { first = cand.find(s => s.date < addDays(o.start, 7)) || content[0]; picks.push(first); n--; }
+      const useFin = fin && n > 0; if (useFin) n--;
+      const lo = first ? addDays(first.date, 14) : addDays(o.start, 7), hi = fin ? addDays(fin.date, -10) : addDays(o.test, -10);
+      const mid = cand.filter(s => s !== first && s.date >= lo && s.date <= hi);
+      let last = first ? first.date : addDays(o.start, -30);
+      for (let i = 1; i <= n && mid.length; i++) {
+        const s = mid[Math.min(mid.length - 1, Math.floor(i * mid.length / (n + 1)))];
+        if (s && s.date >= addDays(last, 10) && !picks.includes(s)) { picks.push(s); last = s.date; }
+      }
+      if (useFin) picks.push(fin);
+      picks.sort((a, b) => a.date - b.date);
+      picks.forEach((s, i) => {
+        const num = taken + i + 1;
+        const label = s === first ? "your starting point" : s === fin ? "final dress rehearsal" : "progress check";
+        s.kind = s === fin ? "ptfinal" : "pt";
+        s.items = [{ t: "pt", name: `Official ACT Practice Test ${num}: ${label}`, unit: `ACT free test prep · online · ${secList}`, url: URL.prep, min: ptMin, note: `Take ${secs.length > 1 ? "your sections back to back, in test order," : "it"} with the timer on. Each online section must be finished in one sitting, because closing the page erases your answers. Score it with the scoring guide.` }];
+        const nx = ses[ses.indexOf(s) + 1];
+        if (nx && nx.kind === "content") nx.pre = [{ t: "review", name: `Go through every question you missed on Practice Test ${num}`, unit: "Practice test scoring guide", url: URL.prep, min: T.ptrev, note: "Note which reporting categories cost you the most points. If one section is well above or below what you entered, update your current score and rebuild the plan." }];
+      });
+      nPT = picks.length;
+    }
+
+    // ---- weekly review + weekly QuizMe
+    const firstWk = weekKey(ses[0].date), seenWk = new Set(), qmWk = new Map();
+    let qmi = 0;
+    ses.forEach(s => {
+      if (s.kind !== "content") return;
+      const k = weekKey(s.date);
+      if (!seenWk.has(k)) {
+        seenWk.add(k);
+        if (k !== firstWk && !(s.pre && s.pre.length)) (s.pre = s.pre || []).push({ t: "review", name: "Redo the questions you missed last week", unit: "Your quiz and practice history", min: T.rev });
+        return;
+      }
+      if (k === firstWk || qmWk.has(k)) return;
+      qmWk.set(k, 1);
+      const sec = secs[qmi++ % secs.length];
+      (s.pre = s.pre || []).push({ t: "quizme", sec, name: `ACT QuizMe: ${SEC[sec].name} quiz`, unit: "quizme.act.org", url: URL.quiz, min: T.qm, note: "Real ACT-style questions. Read the explanation for anything you miss." });
+    });
+
+    // ---- getting set up always opens the first session
+    const usesM = secs.includes("ma") || secs.includes("sc"), usesR = secs.includes("en") || secs.includes("rd");
+    const setup = [
+      { t: "setup", name: "Create a free MyACT account, or sign in", unit: "my.act.org", url: URL.my, min: 5, note: "MyACT has ACT's free Question of the Day. Answering it on days you don't study is an easy five-minute habit." },
+      { t: "setup", name: "Bookmark ACT's free test prep page", unit: "act.org/freetestprep", url: URL.prep, min: 2, note: "The official practice tests, Practice a Section and QuizMe all start here." },
+      { t: "setup", name: "Create a free Khan Academy account, or sign in", unit: "khanacademy.org", url: URL.khan, min: 5, note: "There's no Khan course for the ACT, so this plan uses Khan's free SAT courses, which teach most of the same skills, plus its regular math courses for ACT-only topics." }
+    ];
+    if (usesM) setup.push({ t: "setup", name: "Open Khan Academy's SAT Math course", unit: "khanacademy.org/digital-sat", url: URL.ksat, min: 3, note: "The unit numbers in this plan match the course." });
+    if (usesR) setup.push({ t: "setup", name: "Open Khan Academy's SAT Reading and Writing course", unit: "khanacademy.org/digital-sat", url: URL.ksat, min: 3, note: "The unit numbers in this plan match the course." });
+    const setupItems = setup.filter(x => !completed.has(x.name));
+    if (ses[0].kind === "content") ses[0].pre = setupItems.concat(ses[0].pre || []);
+
+    // ---- groups for a target
+    const cur = s => START[o.cur[s] | 0] || 0;
+    let seen, groups, doneCells, ladder;
+    const make = ti => {
+      seen = new Set(); groups = []; doneCells = []; ladder = {};
+      const tg = TG[ti], e = ends(tg);
+      const mk = (sec, dom, L, mode, pri, gen, side) => {
+        const raw = gen(dom, L, mode, T, seen), items = raw.filter(x => !completed.has(x.name));
+        items.forEach(x => x.sec = sec);
+        if (raw.length && !items.some(x => !x.opt)) { doneCells.push([dom, L]); return; }
+        if (items.length) groups.push({ sec, dom, L, mode, items, pri, side: !!side });
+      };
+      secs.forEach(sec => {
+        const st = cur(sec);
+        if (sec === "ma") {
+          const ms = { alg: modes(st, e.main), am: modes(st, e.main), geo: modes(st, e.main), psda: modes(st, e.side) };
+          const xm = ["none", tg >= 22 && st < 3 ? "full" : "none", tg >= 28 && st < 3 ? "full" : "none", "none"];
+          for (let L = 0; L < 4; L++) {
+            ["alg", "am", "geo", "psda"].forEach(d => mk(sec, d, L, ms[d][L], L * 10 + (d === "psda" ? 5 : 0) + (ms[d][L] === "check" ? -3 : 0), gMath));
+            mk(sec, "x", L, xm[L], L * 10 + 4, gX);
+          }
+          Object.assign(ladder, ms, { x: xm });
+        } else if (sec === "en") {
+          const ms = modes(st, e.main);
+          for (let L = 0; L < 4; L++) mk(sec, "es", L, ms[L], L * 10 + (ms[L] === "check" ? -3 : 0), gRW);
+          const gm = st >= 2 ? "check" : "full";
+          mk(sec, "gr", 0, gm, 15, gRW, true);
+          ladder.es = ms; ladder.gr = [gm];
+        } else if (sec === "rd") {
+          const mi = modes(st, e.main), mc = modes(st, e.main);
+          for (let L = 0; L < 4; L++) { mk(sec, "ii", L, mi[L], L * 10 + (mi[L] === "check" ? -3 : 0), gRW); mk(sec, "cs", L, mc[L], L * 10 + 1 + (mc[L] === "check" ? -3 : 0), gRW); }
+          ladder.ii = mi; ladder.cs = mc;
+        } else {
+          const sm = [st >= 2 ? "skip" : "full", tg >= 24 && st < 3 ? "full" : "none", "none", "none"];
+          for (let L = 0; L < 2; L++) mk(sec, "sd", L, sm[L], L * 10 + 6, gSci);
+          ladder.sd = sm;
+        }
+      });
+    };
+    const ti0 = Math.max(0, TG.indexOf(+o.tgt));
+    make(ti0);
+    const base = JSON.parse(JSON.stringify(ladder));
+    // orientation per section, built once
+    const orient = {};
+    secs.forEach((s, i) => { orient[s] = orientFor(s, T, i === 0).filter(x => !completed.has(x.name)).map(x => Object.assign(x, { sec: s })); });
+    const orientMin = secs.reduce((a, s) => a + sum(orient[s]), 0);
+
+    // ---- trim to fit, or stretch past the target when there is spare time
+    const contentSes = ses.filter(s => s.kind === "content");
+    const capacity = contentSes.reduce((a, s) => a + s.cap * 1.02 - sum(s.pre || []), 0);
+    const need = () => orientMin + groups.reduce((a, g) => a + sum(g.items), 0);
+    let ti = ti0;
+    while (need() < capacity * 0.8 && ti < TG.length - 1) {
+      const keep = [seen, groups, doneCells, ladder];
+      make(ti + 1);
+      if (need() > capacity * 0.95) { [seen, groups, doneCells, ladder] = keep; break; }
+      ti++;
+      Object.keys(ladder).forEach(d => { ladder[d] = ladder[d].map((x, L) => x === "full" && base[d] && base[d][L] !== "full" && base[d][L] !== "check" ? "stretch" : x); });
+      out.stretched = true;
+    }
+    out.ladder = ladder;
+    const allG = groups.slice(), removed = [];
+    const DN = { alg: "Algebra", am: "Functions", geo: "Geometry", psda: "Statistics and probability", x: "ACT-only math topics", es: "English: expression + conventions", gr: "English: grammar practice", ii: "Reading: information and ideas", cs: "Reading: craft and structure", sd: "Science: data reading" };
+    const label = g => g.dom === "gr" || g.dom === "x" ? DN[g.dom] + (g.dom === "x" ? ` (${LC[g.L]})` : "") : g.L < 3 ? `${LC[g.L]}: ${DN[g.dom]}` : `Challenge: ${DN[g.dom]}`;
+    const removeOne = () => {
+      const prot = new Set(secs.map(s => groups.find(g => g.sec === s && !g.side)).filter(Boolean));
+      const pool = groups.filter(g => !prot.has(g));
+      if (!pool.length) return false;
+      const g = pool.reduce((a, b) => (b.pri > a.pri || (b.pri === a.pri && groups.indexOf(b) > groups.indexOf(a))) ? b : a);
+      groups.splice(groups.indexOf(g), 1);
+      removed.push(g); return true;
+    };
+    const restore = r => { const keep = new Set(groups); keep.add(r); groups = allG.filter(g => keep.has(g)); };
+    while (need() > capacity * 1.1 && removeOne());
+
+    // ---- pack
+    // 1. A topic's lesson, videos and practice set form one block and stay on the same day.
+    // 2. Sections take turns: the section furthest behind (as a share of its own work) goes next.
+    // 3. A session takes whole blocks until it is full (10% slack). If the next block doesn't fit,
+    //    a smaller block from another section may fill the gap.
+    // 4. A session with no new work yet always takes a block. Only a block longer than a whole
+    //    session is split: lesson and videos that day, practice first thing next session.
+    const blocks = arr => { const r = []; arr.forEach(x => { const l = r[r.length - 1]; if (l && x.b != null && l[0].b === x.b) l.push(x); else r.push([x]); }); return r; };
+    function queue(sec) {
+      const gs = groups.filter(g => g.sec === sec);
+      const firstG = gs.find(g => !g.side);
+      const head = blocks(orient[sec].concat(firstG ? firstG.items : []));
+      const main = blocks(gs.filter(g => !g.side && g !== firstG).flatMap(g => g.items));
+      const side = blocks(gs.filter(g => g.side).flatMap(g => g.items));
+      const q = head.slice(); let i = 0, j = 0;
+      while (i < main.length || j < side.length) { if (i < main.length) q.push(main[i++]); if (j < side.length) q.push(side[j++]); }
+      return q;
+    }
+    function pack() {
+      const Q = {}, tot = {}, used = {}, idx = {};
+      secs.forEach(s => { Q[s] = queue(s); tot[s] = Q[s].reduce((a, B) => a + sum(B), 0) || 1; used[s] = 0; idx[s] = 0; });
+      let carry = null;
+      contentSes.forEach(s => {
+        s.items = (s.pre || []).slice();
+        if (carry) { s.items.push(...carry); carry = null; }
+        let u = sum(s.items), last = null;
+        const lim = s.cap * 1.1;
+        for (;;) {
+          const live = secs.filter(x => idx[x] < Q[x].length);
+          if (!live.length) break;
+          const score = x => used[x] / tot[x] - (x === last ? 0.04 : 0);
+          const order = live.slice().sort((a, b) => score(a) - score(b));
+          const fresh = !s.items.some(x => x.t !== "review" && x.t !== "quizme" && x.t !== "setup");
+          let took = false;
+          for (let k = 0; k < order.length && !took; k++) {
+            const q = order[k], B = Q[q][idx[q]], m = sum(B);
+            if (u + m <= lim) { s.items.push(...B); u += m; idx[q]++; used[q] += m; took = true; last = q; }
+            else if (k === 0 && fresh) {
+              const lastIt = B[B.length - 1];
+              if (m > lim && B.length > 1 && lastIt.t === "practice") {
+                const learn = B.slice(0, -1);
+                s.items.push(...learn); u += sum(learn);
+                carry = [Object.assign({}, lastIt, { note: "Same topic as the lesson and videos from your last session. Skim your notes first." })];
+              } else { s.items.push(...B); u += m; }
+              idx[q]++; used[q] += m; took = true; last = q;
+            }
+          }
+          if (!took || carry) break;
+        }
+      });
+      return secs.flatMap(x => Q[x].slice(idx[x]).flat()).concat(carry || []).filter(x => !x.opt);
+    }
+    let left = pack();
+    while (left.length && removeOne()) left = pack();
+    for (let i = removed.length - 1; i >= 0; i--) {
+      const r = removed[i];
+      restore(r);
+      if (pack().length) { groups.splice(groups.indexOf(r), 1); break; }
+      removed.splice(i, 1);
+    }
+    out.left = pack();
+    // a bonus level that doesn't fit after all is simply left off, not reported as cut
+    removed.forEach(r => { const b = base[r.dom] && base[r.dom][r.L]; if (b !== "full" && b !== "check") { if (out.ladder[r.dom]) out.ladder[r.dom][r.L] = "none"; return; } if (out.ladder[r.dom]) out.ladder[r.dom][r.L] = "trim"; out.cut.push(label(r)); });
+    doneCells.forEach(([d, L]) => { if (out.ladder[d]) out.ladder[d][L] = "done"; });
+
+    // ---- sessions with nothing new: spaced review
+    const retakes = groups.flatMap(g => g.items.filter(x => x.t === "test" || x.t === "quiz"));
+    let ri = 0;
+    contentSes.forEach(s => {
+      if (s.items.some(x => !["review", "quizme", "setup"].includes(x.t))) return;
+      let used = sum(s.items);
+      const qs = secs[ri % secs.length];
+      s.items.push({ t: "quizme", sec: qs, name: `ACT QuizMe: ${SEC[qs].name} quiz`, unit: "quizme.act.org", url: URL.quiz, min: T.qm });
+      used += T.qm;
+      if (!retakes.length) { s.items.push({ t: "review", name: "Mixed practice: redo the problem sets you found hardest", unit: "Khan Academy", min: Math.max(15, s.cap - used) }); s.spaced = true; return; }
+      for (;;) {
+        const r = retakes[ri % retakes.length], rm = r.t === "test" ? T.test : T.quiz;
+        if (used + rm > s.cap * 1.1) break;
+        ri++;
+        s.items.push({ t: "review", sec: r.sec, name: "Retake: " + r.name, unit: r.unit, min: rm });
+        used += rm;
+        if (s.items.length > 6) break;
+      }
+      s.spaced = true;
+    });
+
+    // ---- final window and eve
+    let tdDone = false;
+    const testDay = { t: "read", name: "Check your test-day details and what to bring in MyACT", unit: "my.act.org", url: URL.my, min: 6 };
+    ses.forEach(s => {
+      if (s.kind === "final") {
+        s.items = (s.pre || []).slice();
+        if (!tdDone) { s.items.push(testDay); tdDone = true; }
+        s.items.push({ t: "review", name: "Redo every question you missed on the official practice tests, QuizMe and your Khan quizzes", unit: "Final review", min: Math.max(15, s.cap - sum(s.items)) });
+      } else if (s.kind === "eve") {
+        s.items = [];
+        if (!tdDone) { s.items.push(testDay); tdDone = true; }
+        s.items.push({ t: "review", name: "Light review only: skim your notes and the ACT tips, pack your bag, sleep early", unit: "Day before the test", min: 20 });
+      }
+    });
+    if (!tdDone) { const lastS = contentSes[contentSes.length - 1]; if (lastS) lastS.items.push(testDay); }
+    if (ses[0].kind !== "content") ses[0].items.unshift(...setupItems);
+
+    // ---- weeks + stats
+    const wm = new Map();
+    ses.forEach(s => { const k = weekKey(s.date); if (!wm.has(k)) wm.set(k, []); wm.get(k).push(s); });
+    out.weeks = [...wm.entries()].map(([k, list], i) => ({ n: i + 1, start: new Date(k), end: addDays(new Date(k), 6), ses: list, min: list.reduce((a, s) => a + sum(s.items), 0) }));
+    const all = ses.flatMap(s => s.items);
+    out.stats = { weeks: out.weeks.length, sessions: ses.length, hours: Math.round(sum(all) / 6) / 10, pt: nPT, sets: all.filter(x => ["practice", "quiz", "test", "challenge", "quizme"].includes(x.t)).length };
+    out.secs = secs;
+    out.ses = ses;
+    return out;
+  }
+
+  // every activity name the planner can schedule, in a fixed order (used by progress codes)
+  let CAT = null;
+  function catalog() {
+    if (CAT) return CAT;
+    const names = ["Create a free MyACT account, or sign in", "Bookmark ACT's free test prep page", "Create a free Khan Academy account, or sign in", "Open Khan Academy's SAT Math course", "Open Khan Academy's SAT Reading and Writing course", "How the enhanced ACT works", "Check your test-day details and what to bring in MyACT"];
+    ORDER.forEach(s => orientFor(s, DEF_T, false).forEach(x => names.push(x.name)));
+    ["alg", "psda", "am", "geo"].forEach(d => [0, 1, 2, 3].forEach(L => { gMath(d, L, "full", DEF_T, new Set()).forEach(x => names.push(x.name)); gMath(d, L, "check", DEF_T, new Set()).forEach(x => names.push(x.name)); }));
+    [1, 2].forEach(L => gX("x", L, "full", DEF_T).forEach(x => names.push(x.name)));
+    ["ii", "cs", "es"].forEach(d => [0, 1, 2, 3].forEach(L => gRW(d, L, "full", DEF_T, new Set()).forEach(x => names.push(x.name))));
+    gRW("gr", 0, "full", DEF_T, new Set()).forEach(x => names.push(x.name));
+    [0, 1].forEach(L => gSci("sd", L, "full", DEF_T, new Set()).forEach(x => names.push(x.name)));
+    CAT = [...new Set(names)];
+    return CAT;
+  }
+  const CONTENT = new Set(["setup", "read", "video", "practice", "quiz", "test", "challenge"]);
+
+  return { build, DEF_T, addDays, catalog, CONTENT, SEC, ORDER };
+})();
+if (typeof module !== "undefined") module.exports = Planner;
+</script>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  if (self.claude) ["swM", "swR"].forEach(i => { const sw = $(i); sw.href = sw.dataset.artifact; sw.target = "_blank"; sw.rel = "noopener"; });
+  const DN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const DEF_DAYS = [1, 1, 1, 1, 1, 0, 1];
+  $("days").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" id="d${i}" ${DEF_DAYS[i] ? "checked" : ""} aria-label="${DN[i]}"><span>${DN[i]}</span></label>`).join("");
+  const CUR = ["Don't know", "Below 17", "17–21", "22–26", "27–31", "32 or higher"];
+  $("cur").innerHTML = Planner.ORDER.map(s => `<div class="f" id="cw_${s}"><label for="c_${s}">${Planner.SEC[s].name}</label><select id="c_${s}">${CUR.map((c, i) => `<option value="${i}">${c}</option>`).join("")}</select></div>`).join("");
+  const TL = { read: "Lesson", tips: "Top tips", over: "Overview", video: "Worked example (video)", quick: "Quick example (video)", p0: "Practice: Foundations", p1: "Practice: Medium", p2: "Practice: Advanced", guide: "Grammar guide", gp: "Grammar practice", quiz: "Quiz", test: "Unit test", chal: "Challenge set", chalq: "Challenge quiz", xl: "ACT-only math: lessons", xp: "ACT-only math: practice", qm: "QuizMe quiz", pas: "Practice a Section", rev: "Weekly review", ptrev: "Practice test review" };
+  $("tgrid").innerHTML = Object.keys(TL).map(k => `<div class="f"><label for="t_${k}">${TL[k]}</label><input type="number" id="t_${k}" min="1" max="120" value="${Planner.DEF_T[k]}"></div>`).join("");
+
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(NaN); };
+  const today = new Date(); const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (!$("start").value) $("start").value = iso(t0);
+  if (!$("test").value) $("test").value = iso(Planner.addDays(t0, 98));
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fd = (d, o) => d.toLocaleDateString("en-US", o || { month: "short", day: "numeric" });
+  const TYPE = { setup: "Get set up", read: "Reading", video: "Video", practice: "Practice", quiz: "Quiz", test: "Unit test", challenge: "Challenge", pt: "Practice test", review: "Review", quizme: "QuizMe" };
+  const SC = { en: "var(--en)", ma: "var(--ma)", rd: "var(--rd)", sc: "var(--sc)" };
+  const ROWS = {
+    en: [["es", "Expression + conventions", "Production of Writing and Conventions (38–43% each) · Khan SAT units 4, 7, 10"], ["gr", "Grammar practice", "Khan SAT Unit 12 · conventions drills", 1]],
+    ma: [["alg", "Algebra", "17–20% · Khan SAT units 2, 6, 10"], ["am", "Functions", "17–20% · Khan SAT Advanced math 4, 8, 12"], ["geo", "Geometry", "17–20% · Khan SAT units 5, 9, 13"], ["psda", "Statistics and probability", "12–15% · Khan SAT units 3, 7, 11"], ["x", "ACT-only topics", "Number and quantity, logs, matrices, trig · Khan math courses"]],
+    rd: [["ii", "Key ideas, details + integration", "44–52% and 19–26% · Khan SAT units 2, 5, 8"], ["cs", "Craft and structure", "26–33% · Khan SAT units 3, 6, 9"]],
+    sc: [["sd", "Data reading", "Graphs, tables and experiments · Khan data sets + ACT samples"]]
+  };
+  const LVN = ["Foundations", "Medium", "Advanced", "Challenge"];
+  const ST = { done: "Done", stretch: "Bonus", full: "Study", check: "Test out", skip: "Skip", none: "Not needed", trim: "Cut to fit" };
+
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem("actindex-done") || "{}"); } catch (e) { done = {}; }
+  const saveDone = () => { try { localStorage.setItem("actindex-done", JSON.stringify(done)); } catch (e) {} };
+  let completed = new Set(), ptDone = 0;
+  try { const c = JSON.parse(localStorage.getItem("actindex-completed") || "null"); if (c) { completed = new Set(c.n || []); ptDone = c.q | 0; } } catch (e) {}
+  const saveCompleted = () => { try { localStorage.setItem("actindex-completed", JSON.stringify({ n: [...completed], q: ptDone })); } catch (e) {} };
+
+  let plan = null;
+  const SET_KEY = "actindex-settings";
+  const O = Planner.ORDER;
+  function settings() {
+    const T = {};
+    Object.keys(TL).forEach(k => { if (+$("t_" + k).value !== Planner.DEF_T[k]) T[k] = $("t_" + k).value; });
+    return { s: $("start").value, t: $("test").value, g: $("tgt").value, x: O.map(s => $("s_" + s).checked ? 1 : 0).join(""), c: O.map(s => $("c_" + s).value).join(""), d: [0, 1, 2, 3, 4, 5, 6].map(i => $("d" + i).checked ? 1 : 0).join(""), w: $("wd").value, e: $("we").value, b: $("pt").checked ? 1 : 0, a: $("taken").value, y: $("ptday").value, T };
+  }
+  function applySettings(o) {
+    if (!o || typeof o !== "object") return false;
+    const set = (id, v) => { if (v != null && v !== "") $(id).value = String(v); };
+    set("start", o.s); set("test", o.t); set("tgt", o.g); set("wd", o.w); set("we", o.e); set("taken", o.a); set("ptday", o.y);
+    if (typeof o.x === "string" && o.x.length === 4) [...o.x].forEach((c, i) => $("s_" + O[i]).checked = c === "1");
+    if (typeof o.c === "string" && o.c.length === 4) [...o.c].forEach((c, i) => $("c_" + O[i]).value = c);
+    if (typeof o.d === "string" && o.d.length === 7) [...o.d].forEach((c, i) => $("d" + i).checked = c === "1");
+    if (o.b != null) $("pt").checked = !!+o.b;
+    Object.keys(TL).forEach(k => { $("t_" + k).value = (o.T && o.T[k]) || Planner.DEF_T[k]; });
+    return true;
+  }
+  try { applySettings(JSON.parse(localStorage.getItem(SET_KEY) || "null")); } catch (e) {}
+  function keyPlan() {
+    const n = {};
+    plan.ses.forEach(s => s.items.forEach(it => { n[it.name] = (n[it.name] || 0) + 1; it._k = it.name + "#" + n[it.name]; }));
+  }
+  const allItems = () => plan.ses.flatMap(s => s.items).filter(it => !it.opt);
+  function progress() {
+    if (!plan || plan.error) return;
+    const a = allItems(), C = completed.size + ptDone, d = a.filter(it => done[it._k]).length + C, n = a.length + C;
+    const pct = n ? Math.round(100 * d / n) : 0;
+    $("progTitle").textContent = `Your progress: ${d} of ${n} activities done (${pct}%)`;
+    $("progBar").style.width = pct + "%";
+    const late = plan.ses.filter(s => s.date < t0).flatMap(s => s.items).filter(it => !it.opt && !done[it._k] && it.t !== "review").length;
+    const ahead = plan.ses.filter(s => s.date >= t0).flatMap(s => s.items).filter(it => done[it._k]).length;
+    $("behind").innerHTML = late
+      ? `<b>You have ${late} unfinished activit${late > 1 ? "ies" : "y"} from earlier days.</b> Catch me up rebuilds your schedule from today. It keeps everything you've ticked as done and spreads what's left over the time before your test.`
+      : ahead ? `<b>You're ahead of schedule.</b> Catch me up rebuilds your plan from today, so the work you've finished comes off and the rest is spread out evenly.`
+      : `<b>You're on track.</b> If you fall behind, Catch me up rebuilds your schedule from today and keeps everything you've ticked as done.`;
+  }
+  function read() {
+    const T = {};
+    Object.keys(TL).forEach(k => { const v = +$("t_" + k).value; if (v > 0) T[k] = v; });
+    const secs = {}, cur = {};
+    O.forEach(s => { secs[s] = $("s_" + s).checked; cur[s] = +$("c_" + s).value; });
+    return {
+      start: parse($("start").value), test: parse($("test").value), tgt: +$("tgt").value, secs, cur,
+      days: [0, 1, 2, 3, 4, 5, 6].map(i => $("d" + i).checked),
+      capWd: Math.max(15, +$("wd").value || 45), capWe: Math.max(15, +$("we").value || 60),
+      pt: $("pt").checked, taken: +$("taken").value, ptDay: +$("ptday").value, T, completed, ptDone
+    };
+  }
+
+  function render() {
+    const o = read();
+    $("ptday").disabled = $("taken").disabled = !o.pt;
+    O.forEach(s => { $("cw_" + s).hidden = !o.secs[s]; });
+    $("tnote").innerHTML = `Each section is scored from 1 to 36, and your composite is the average of English, Math and Reading. For a ${o.tgt}, aim for about ${o.tgt} in each of those three.${o.secs.sc ? " Science gets its own score and doesn't count toward the composite." : ""}`;
+    plan = Planner.build(o);
+    try { localStorage.setItem(SET_KEY, JSON.stringify(settings())); } catch (e) {}
+    if (plan.error) {
+      $("headline").textContent = "Almost there";
+      $("stats").innerHTML = ""; $("ladder").innerHTML = ""; $("weeks").innerHTML = "";
+      $("fit").className = "fit bad"; $("fit").textContent = plan.error;
+      return;
+    }
+    keyPlan();
+    const s = plan.stats;
+    $("headline").textContent = `${s.weeks} weeks to a ${o.tgt} composite`;
+    $("stats").innerHTML = [[s.sessions, "study sessions"], [s.hours, "hours of study"], [s.sets, "problem sets and checks"], [s.pt, "official practice tests"]].map(([b, l]) => `<div class="stat"><b>${b}</b><span>${l}</span></div>`).join("");
+    const fit = $("fit");
+    const left4 = 4 - Math.min(4, o.taken + ptDone);
+    const ptNote = o.pt && s.pt < left4 && left4 ? ` Only ${s.pt} of the ${left4} remaining official practice tests fit at a sensible spacing before your test.` : o.pt && !left4 ? " You've used all four free official practice tests, so the plan has none left to schedule." : "";
+    if (plan.cut.length || plan.left.length) {
+      fit.className = "fit bad";
+      fit.innerHTML = `<b>There isn't enough time for everything a ${o.tgt} target needs.</b> The plan keeps the most important material and leaves out:<ul>${plan.cut.map(c => `<li>${esc(c)}</li>`).join("")}${plan.left.length ? `<li>${plan.left.length} more activities at the end of the plan</li>` : ""}</ul>To fit more in, add study days, make your sessions longer, start sooner or pick a later test date.${ptNote}`;
+    } else {
+      const spaced = plan.ses.filter(x => x.spaced).length;
+      fit.className = "fit ok";
+      fit.innerHTML = `<b>Everything a ${o.tgt} target needs fits before test day.</b> ${plan.stretched ? "You have time to spare, so the plan adds bonus levels above your target. " : ""}${spaced ? `You'll also have ${spaced} extra session${spaced > 1 ? "s" : ""} near the end for spaced review, where you retake earlier quizzes and unit tests.` : plan.stretched ? "" : "Try to stick to the plan, because there isn't much spare time."}${ptNote}`;
+    }
+    $("ladder").innerHTML = `<div class="lrow head"><div></div>${LVN.map(l => `<div>${l}</div>`).join("")}</div>` +
+      plan.secs.map(sec => `<div class="lsec" style="--c:${SC[sec]}">${Planner.SEC[sec].name}</div>` + ROWS[sec].map(([k, n, w, span]) => {
+        const m = plan.ladder[k] || [];
+        return `<div class="lrow" style="--c:${SC[sec]}"><div class="dn">${n}<small>${w}</small></div>${span ? `<div class="cell ${m[0]}" style="grid-column:span 4">${ST[m[0]]}</div>` : m.map(x => `<div class="cell ${x}">${ST[x]}</div>`).join("")}</div>`;
+      }).join("")).join("");
+
+    $("weeks").innerHTML = plan.weeks.map(w => `<section class="week"><div class="wh"><h3>Week ${w.n}</h3><span>${fd(w.start)} – ${fd(w.end)} · about ${Math.round(w.min / 5) * 5} min</span></div>
+      <div>${w.ses.map(se => {
+        const lateS = se.date < t0 && se.items.some(it => !it.opt && !done[it._k] && it.t !== "review");
+        const badge = se.kind === "pt" || se.kind === "ptfinal" ? "Practice test day" : se.kind === "final" ? "Final review" : se.kind === "eve" ? "Day before" : se.spaced ? "Spaced review" : "";
+        return `<div class="ses"><div class="sd"><b>${fd(se.date, { weekday: "short" })} ${fd(se.date)}</b><span>${Math.round(se.items.reduce((a, x) => a + x.min, 0))} min</span>${badge ? `<br><span class="badge">${badge}</span>` : ""}${lateS ? `<br><span class="badge late">Unfinished</span>` : ""}</div>
+        <ul class="items">${se.items.map(it => {
+          const id = it._k;
+          const c = it.sec ? SC[it.sec] : it.t === "setup" || it.t === "pt" ? "var(--acc)" : "var(--mute)";
+          const unit = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.unit || it.url)}</a>` : esc(it.unit || "");
+          return `<li class="it${it.opt ? " opt" : ""}${done[id] ? " done" : ""}"><input type="checkbox" data-id="${esc(id)}" ${done[id] ? "checked" : ""} aria-label="Done: ${esc(it.name)}"><span><span class="nm"><span class="tag" style="--c:${c}">${it.sec && it.t !== "quizme" ? Planner.SEC[it.sec].name + " · " : ""}${TYPE[it.t]}</span>${esc(it.name)}</span><span class="u">${unit}${it.opt ? " · optional refresher: you already saw this earlier" : ""}</span>${it.note ? `<span class="note">${esc(it.note)}</span>` : ""}</span><span class="mn">${it.opt ? "opt." : it.min + " min"}</span></li>`;
+        }).join("")}</ul></div>`;
+      }).join("")}</div></section>`).join("");
+    $("copyBox").hidden = true; $("cpMsg").textContent = "";
+    progress();
+  }
+
+  function rows() {
+    const r = [];
+    plan.weeks.forEach(w => w.ses.forEach(se => se.items.forEach(it => r.push([w.n, iso(se.date), fd(se.date, { weekday: "short" }), it.sec ? Planner.SEC[it.sec].name : "", TYPE[it.t] + (it.opt ? " (optional)" : ""), it.name, it.unit || "", it.opt ? 0 : it.min, done[it._k] ? "yes" : ""]))));
+    return r;
+  }
+  async function copy(text, label) {
+    try { await navigator.clipboard.writeText(text); $("cpMsg").textContent = label; $("copyBox").hidden = true; }
+    catch (e) { const b = $("copyBox"); b.hidden = false; b.value = text; b.focus(); b.select(); $("cpMsg").textContent = "Your browser blocked copying. The text is selected below, so press Ctrl+C or ⌘C."; }
+  }
+  $("cpSheet").addEventListener("click", () => { if (!plan || plan.error) return; copy([["Week", "Date", "Day", "Section", "Type", "Activity", "Where", "Minutes", "Done"]].concat(rows()).map(r => r.join("\t")).join("\n"), "Copied. Paste it into cell A1 of a blank Google Sheet."); });
+  $("cpText").addEventListener("click", () => {
+    if (!plan || plan.error) return;
+    const t = plan.weeks.map(w => `WEEK ${w.n} (${fd(w.start)} – ${fd(w.end)})\n` + w.ses.map(se => `  ${fd(se.date, { weekday: "short", month: "short", day: "numeric" })}\n` + se.items.map(it => `    ${done[it._k] ? "[x]" : "[ ]"} ${it.sec ? Planner.SEC[it.sec].name + " " : ""}${TYPE[it.t]}: ${it.name}${it.opt ? " (optional)" : ` (${it.min} min)`}`).join("\n")).join("\n")).join("\n\n");
+    copy(t, "Copied as plain text.");
+  });
+  $("weeks").addEventListener("change", e => {
+    const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+    if (e.target.checked) done[id] = 1; else delete done[id];
+    e.target.closest(".it").classList.toggle("done", e.target.checked);
+    saveDone(); progress();
+  });
+  $("form").addEventListener("input", render);
+  $("form").addEventListener("change", render);
+  $("form").addEventListener("submit", e => e.preventDefault());
+  addEventListener("claude:export", e => { if (plan && !plan.error) e.detail.setRows("#weeks", rows().map(r => ({ Week: r[0], Date: r[1], Day: r[2], Section: r[3], Type: r[4], Activity: r[5], Where: r[6], Minutes: r[7], Done: r[8] }))); });
+
+  let undo = null;
+  const say = t => { $("codeMsg").textContent = t; };
+  $("catchUp").addEventListener("click", () => {
+    if (!plan || plan.error) return;
+    if (+parse($("test").value) <= +t0) { say("Your test date has already arrived, so there's nothing left to schedule. Set a new test date first."); return; }
+    undo = { start: $("start").value, done: Object.assign({}, done), completed: new Set(completed), ptDone };
+    const before = completed.size + ptDone;
+    plan.ses.forEach(s => s.items.forEach(it => {
+      if (!done[it._k]) return;
+      if (Planner.CONTENT.has(it.t)) completed.add(it.name);
+      else if (it.t === "pt") ptDone++;
+    }));
+    const moved = completed.size + ptDone - before;
+    done = {};
+    $("start").value = iso(t0);
+    saveDone(); saveCompleted(); render();
+    $("undoCatch").hidden = false;
+    say(`Caught up. ${moved} finished activit${moved === 1 ? "y is" : "ies are"} kept as done, and the rest of your plan now runs from today to your test.${plan.cut && plan.cut.length ? " There isn't room for everything, so check the note at the top." : ""}`);
+    $("save").scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  $("undoCatch").addEventListener("click", () => {
+    if (!undo) return;
+    $("start").value = undo.start; done = undo.done; completed = undo.completed; ptDone = undo.ptDone; undo = null;
+    saveDone(); saveCompleted(); render();
+    $("undoCatch").hidden = true; say("Undone. Your schedule is back the way it was.");
+  });
+  let clearArmed = false;
+  $("clearAll").addEventListener("click", () => {
+    if (!clearArmed) { clearArmed = true; $("clearAll").textContent = "Click again to clear every tick and start fresh"; setTimeout(() => { clearArmed = false; $("clearAll").textContent = "Clear all progress"; }, 5000); return; }
+    clearArmed = false; $("clearAll").textContent = "Clear all progress";
+    done = {}; completed = new Set(); ptDone = 0; undo = null; $("undoCatch").hidden = true;
+    saveDone(); saveCompleted(); render(); say("All progress cleared.");
+  });
+
+  const b64 = s => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64 = s => atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  function makeCode() {
+    const a = plan.ses.flatMap(s => s.items);
+    const bytes = new Uint8Array(Math.ceil(a.length / 8));
+    a.forEach((it, i) => { if (done[it._k]) bytes[i >> 3] |= 1 << (i & 7); });
+    const o = settings(); o.z = b64(String.fromCharCode(...bytes)); o.n = a.length;
+    if (completed.size || ptDone) {
+      const cat = Planner.catalog(), cb = new Uint8Array(Math.ceil(cat.length / 8));
+      cat.forEach((nm, i) => { if (completed.has(nm)) cb[i >> 3] |= 1 << (i & 7); });
+      o.k = b64(String.fromCharCode(...cb)); o.q = ptDone;
+    }
+    return "ACT1." + b64(JSON.stringify(o));
+  }
+  function loadCode(code) {
+    const m = /ACT1\.([A-Za-z0-9_-]+)/.exec(code || "");
+    if (!m) return /SATR?1\./.test(code || "") ? "That's a progress code for one of the SAT planners. Paste it there instead." : "That doesn't look like a progress code. It should start with ACT1.";
+    let o;
+    try { o = JSON.parse(unb64(m[1])); } catch (e) { return "That code is incomplete. Copy the whole code and try again."; }
+    applySettings(o);
+    completed = new Set(); ptDone = o.q | 0;
+    if (o.k) { const cat = Planner.catalog(), raw = unb64(o.k); cat.forEach((nm, i) => { if ((raw.charCodeAt(i >> 3) >> (i & 7)) & 1) completed.add(nm); }); }
+    saveCompleted(); undo = null; $("undoCatch").hidden = true;
+    render();
+    if (plan.error) return "The code loaded, but its settings need fixing: " + plan.error;
+    const a = plan.ses.flatMap(s => s.items), raw = unb64(o.z || "");
+    a.forEach(it => delete done[it._k]);
+    a.forEach((it, i) => { if ((raw.charCodeAt(i >> 3) >> (i & 7)) & 1) done[it._k] = 1; });
+    saveDone(); render();
+    return o.n && o.n !== a.length ? "Restored, but your plan has changed since this code was made, so check your ticks." : "Restored your plan and progress.";
+  }
+  async function copyCode(text, okMsg) {
+    try { await navigator.clipboard.writeText(text); say(okMsg); }
+    catch (e) { $("codeIn").value = text; $("codeIn").focus(); $("codeIn").select(); say("Your browser blocked copying. Your code is selected in the box, so press Ctrl+C or ⌘C."); }
+  }
+  $("cpCode").addEventListener("click", () => { if (plan && !plan.error) copyCode(makeCode(), "Copied. Paste it somewhere safe, like an email to yourself."); });
+  if (!self.claude) {
+    $("cpLink").hidden = false;
+    $("cpLink").addEventListener("click", () => { if (plan && !plan.error) copyCode(location.href.split("#")[0] + "#" + makeCode(), "Copied. Bookmark this link or send it to yourself, and it'll reopen your plan with your ticks."); });
+  }
+  $("restore").addEventListener("submit", e => { e.preventDefault(); say(loadCode($("codeIn").value.trim())); $("codeIn").value = ""; });
+  render();
+  if (/^#ACT1\./.test(location.hash)) say(loadCode(location.hash.slice(1)));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
