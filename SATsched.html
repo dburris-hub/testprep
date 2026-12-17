@@ -18,6 +18,7 @@ input,textarea{background:var(--card);border:1.5px solid var(--line);border-radi
 input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);padding:0 18px;font-weight:700;cursor:pointer}
 button.go{background:var(--red);border-color:var(--red);color:#fff}
+@media print{:root{color-scheme:light!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}header,section[aria-label="Your information"],.tools,.how{display:none!important}main{display:block;padding:0;max-width:none}#out{border:0;padding:0}.day{break-inside:avoid}.week h3{break-after:avoid}.week{margin-top:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -345,7 +346,7 @@ function render(){
  <div class="legend">${Object.entries(dm).map(([k,v])=>`<span><i style="background:${cc(k)}"></i>${esc(k)} ${Math.round(v/tot*100)}%</span>`).join('')}</div>
  ${left.length?`<p class="err" style="font-weight:600">Not enough time for every skill. Left out: ${esc(Object.entries(left.reduce((a,x)=>{const k=x.dom==MIX?'Challenge':x.dom+(x.lv!==null?' · '+LV[x.lv]:'');a[k]=(a[k]||0)+x.skills.length;return a},{})).map(([k,v])=>`${k} (${v})`).join(', '))}. To fit more, add minutes to some days or start earlier.</p>`:''}
  <p class="note"><b>* Made a lot of progress?</b> Just ask me for an updated tracker, then paste it in and make a new schedule.</p>
- <div class="tools"><button id="cpS" type="button">Copy for Google Sheets</button><button id="cpT" type="button">Copy as text</button><span id="cpMsg" role="status" style="align-self:center;font-size:14px;color:var(--mute)"></span></div>
+ <div class="tools"><button id="cpR" class="go" type="button">Copy for Google Docs or Sheets</button><button id="pr" type="button">Print or save as PDF</button><button id="cpT" type="button">Copy as plain text</button><span id="cpMsg" role="status" style="align-self:center;font-size:14px;color:var(--mute)"></span></div>
  ${W.map((w,i)=>`<div class="week"><h3>Week ${i+1} <small>${fmtS(w.s)} – ${fmtS(addD(w.s,6))} · ${w.days.reduce((a,s)=>a+s.m,0)} min</small></h3>
  ${w.days.map(s=>`<div class="day"><div class="when"><b>${fmt(s.d)}</b><span>${s.m} min</span></div><div><span class="tag" style="background:${TAG[s.type][1]}">${TAG[s.type][0]}</span><ul class="acts">${s.acts.map(a=>`<li><em>${a.min}m</em><span>${esc(a.t)}</span></li>`).join('')}</ul></div></div>`).join('')}</div>`).join('')}
  <div class="how"><h3>How this plan was made</h3><ul>
@@ -353,13 +354,33 @@ function render(){
  <li>Skills with lower mastery get more time. Proficient skills are grouped into short "sharpen" blocks, and mastered skills appear only as quick checks. Challenge skills come last.</li>
  <li>Problem-Solving & Data Analysis and Geometry & Trigonometry are mixed in about a third of the way through.</li>
  <li>Longer sessions start with a quick check on an earlier skill (spaced review). Weeks with 3+ sessions end with a review. The last day before the test is light review only.</li></ul></div>`;
- $('cpS').onclick=()=>copy(tsv(W),'Copied. Click cell A1 in a blank Google Sheet and paste.');
+ $('cpR').onclick=()=>copyRich(rich(W,who,start,test),txt(W),'Copied with formatting. In Google Docs, just paste. In Google Sheets, click cell A1 and paste, then widen the Plan column.');
+ $('pr').onclick=()=>{try{window.print()}catch(e){}};
  $('cpT').onclick=()=>copy(txt(W),'Copied as plain text.');
  $('out').scrollIntoView?.({behavior:'smooth'})}
 function tsv(W){const r=[['Week','Date','Day','Minutes','Type','Plan','Done?']];
  W.forEach((w,i)=>w.days.forEach(s=>r.push([i+1,iso(s.d),DN[s.d.getDay()],s.m,TAG[s.type][0],s.acts.map(a=>`${a.min}m ${a.t}`).join(' | '),''])));
  return r.map(x=>x.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
 function txt(W){return W.map((w,i)=>`WEEK ${i+1} (${fmtS(w.s)} – ${fmtS(addD(w.s,6))})\n`+w.days.map(s=>`${fmt(s.d)} · ${s.m} min · ${TAG[s.type][0]}\n`+s.acts.map(a=>`   - ${a.min}m  ${a.t}`).join('\n')).join('\n')).join('\n\n')}
+const HEX={practice:'#2f5bd3',review:'#1d8a6b',test:'#d9461f',test2:'#d9461f',final:'#555555'};
+function rich(W,who,start,test){
+ const F='font-family:Arial,Helvetica,sans-serif;',B='border:1px solid #e3dfd3;padding:6px 8px;vertical-align:top;';
+ let h=`<table style="border-collapse:collapse;${F}font-size:10.5pt;color:#1b1b1f">`+
+ `<tr><td colspan="5" style="${F}font-size:18pt;font-weight:bold;padding:8px 0 2px">${who?esc(who)+"'s":'My'} SAT Math plan</td></tr>`+
+ `<tr><td colspan="5" style="${F}color:#5d5b55;padding:0 0 10px">${fmt(start)} to test day, ${fmt(test)}</td></tr>`+
+ `<tr>${['Date','Minutes','Type','Plan','Done'].map((x,i)=>`<td style="${B}background:#1b1b1f;color:#ffffff;font-weight:bold;${i==3?'width:460px;':''}">${x}</td>`).join('')}</tr>`;
+ W.forEach((w,i)=>{
+  h+=`<tr><td colspan="5" style="${B}background:#ffd23f;font-weight:bold;font-size:12pt">Week ${i+1} · ${fmtS(w.s)} – ${fmtS(addD(w.s,6))} · ${w.days.reduce((a,s)=>a+s.m,0)} min</td></tr>`;
+  w.days.forEach(s=>{h+=`<tr><td style="${B}font-weight:bold;white-space:nowrap">${fmt(s.d)}</td><td style="${B}">${s.m}</td>`+
+   `<td style="${B}background:${HEX[s.type]};color:#ffffff;font-weight:bold;white-space:nowrap">${TAG[s.type][0]}</td>`+
+   `<td style="${B}width:460px">${s.acts.map(a=>`<b>${a.min}m</b>&nbsp; ${esc(a.t)}`).join('<br>')}</td><td style="${B}">☐</td></tr>`})});
+ h+=`<tr><td colspan="5" style="${F}background:#fff6d6;padding:8px">* Made a lot of progress? Just ask me for an updated tracker, then paste it in and make a new schedule.</td></tr></table>`;
+ return h}
+async function copyRich(html,plain,msg){const el=$('cpMsg');
+ try{if(!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);el.textContent=msg;return}catch(e){}
+ const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;color:#000';d.innerHTML=html;document.body.appendChild(d);
+ const r=document.createRange();r.selectNodeContents(d);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}sel.removeAllRanges();d.remove();
+ el.textContent=ok?msg:'Copy was blocked here. Try "Print or save as PDF" instead.'}
 async function copy(t,msg){const el=$('cpMsg');
  try{await navigator.clipboard.writeText(t);el.textContent=msg}
  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();el.textContent=ok?msg:'Copy was blocked here. Use "Copy as text" or select the schedule and copy it.'}}
