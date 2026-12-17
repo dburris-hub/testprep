@@ -26,16 +26,16 @@ button.go{background:var(--red);border-color:var(--red);color:#fff}
 <style>
 header{background:var(--sun);color:var(--sunink);padding:34px 0 30px}
 header h1{font-size:clamp(32px,5.5vw,52px);font-weight:800;max-width:16ch}
-header p{margin:12px 0 0;max-width:62ch;font-size:17px}
+header p{margin:12px 0 0;max-width:70ch;font-size:17px}
 </style>
-<header><div class="wrap">
+<header><div class="wrap" style="max-width:860px">
 <h1>Build your SAT Math study schedule</h1>
-<p>Paste your skills tracker, tell it your dates and how much time you have each day, and get a week-by-week plan you can copy into your own sheet.</p>
+<p><b>Three easy steps:</b> (1) paste in the skills tracker I send you, (2) add your start date and test date, and (3) enter how many minutes you can study each day. Then press <b>Make my schedule</b> and copy your week-by-week plan into your own sheet.</p>
 </div></header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:60px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:60px;max-width:860px}
+#out{border-top:2px solid var(--ink);padding-top:28px}
 .step{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
 .step h2{font-size:20px;display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
@@ -47,6 +47,7 @@ label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .days label{text-align:center;margin:0 0 4px;font-size:13px}
 .days input{padding:10px 4px;text-align:center}
+.go{max-width:420px}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
 .found{margin-top:10px;font-size:14px}
 .found b{color:var(--ink)}
@@ -354,7 +355,7 @@ function render(){
  <li>Longer sessions start with a quick check on an earlier skill (spaced review). Weeks with 3+ sessions end with a review. The last day before the test is light review only.</li></ul></div>`;
  $('cpS').onclick=()=>copy(tsv(W),'Copied. Click cell A1 in a blank Google Sheet and paste.');
  $('cpT').onclick=()=>copy(txt(W),'Copied as plain text.');
- if(innerWidth<900)$('out').scrollIntoView({behavior:'smooth'})}
+ $('out').scrollIntoView?.({behavior:'smooth'})}
 function tsv(W){const r=[['Week','Date','Day','Minutes','Type','Plan','Done?']];
  W.forEach((w,i)=>w.days.forEach(s=>r.push([i+1,iso(s.d),DN[s.d.getDay()],s.m,TAG[s.type][0],s.acts.map(a=>`${a.min}m ${a.t}`).join(' | '),''])));
  return r.map(x=>x.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n')}
